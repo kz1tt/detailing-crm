@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Мобильная база 2ГИС (227) — IG & WhatsApp</title>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --card: #161920;
+      --card-2: #1e222b;
+      --border: rgba(255,255,255,0.09);
+      --text: #f3f4f6;
+      --muted: #9aa0ab;
+      --wa: #16a34a;
+      --ig: #db2777;
+      --tg: #0284c7;
+      --accent: #ef4444;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    body { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(12, 14, 18, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px 10px;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .prog-pill {
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(52,211,153,0.14);
+      color: var(--ok);
+      border: 1px solid rgba(52,211,153,0.28);
+      padding: 4px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      margin-bottom: 8px;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: #f3f4f6; color: #0c0e12; border-color: #f3f4f6; }
+    .chip-ig.active { background: var(--ig); color: #fff; border-color: var(--ig); }
+    .chip-wa.active { background: var(--wa); color: #fff; border-color: var(--wa); }
+
+    .sub-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .sel, .inp {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      min-height: 38px;
+    }
+    .sel { max-width: 155px; }
+    .inp { flex: 1; min-width: 0; }
+    .tpl-toggle {
+      flex: none;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      min-height: 38px;
+      cursor: pointer;
+    }
+
+    .tpl-panel {
+      display: none;
+      margin: 10px 12px 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .tpl-panel.open { display: block; }
+    .tpl-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tpl-tab {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tpl-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tpl-area {
+      width: 100%;
+      min-height: 110px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font: inherit;
+      font-size: 13.5px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .toolbar-mini {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .hide-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hide-toggle input { width: 16px; height: 16px; accent-color: var(--ok); }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px 12px 24px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.st-sent { opacity: 0.56; border-color: rgba(255,255,255,0.05); }
+    .card.st-hot { border-color: rgba(52,211,153,0.6); background: rgba(52,211,153,0.06); }
+    .card.st-skip { opacity: 0.35; }
+
+    .c-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .c-name { font-size: 16px; font-weight: 800; line-height: 1.25; }
+    .c-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .c-meta a { color: #60a5fa; text-decoration: none; }
+    .c-badges { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    .bd { font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+    .bd-rate { background: rgba(251,191,36,0.15); color: #fbbf24; }
+    .bd-ig { background: rgba(219,39,119,0.2); color: #f472b6; }
+    .bd-ppf { background: rgba(52,211,153,0.16); color: #34d399; }
+    .bd-crm { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+
+    .c-info {
+      font-size: 12.5px;
+      color: #d1d5db;
+      background: rgba(255,255,255,0.04);
+      border-radius: 9px;
+      padding: 7px 9px;
+      word-break: break-word;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .btn-row.single { grid-template-columns: 1fr; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+    }
+    .cta:active { transform: scale(0.97); }
+    .cta-wa { background: var(--wa); }
+    .cta-ig { background: linear-gradient(135deg, #e1306c, #c13584); }
+    .cta-tg { background: var(--tg); min-height: 40px; font-size: 13px; }
+    .cta-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); min-height: 40px; font-size: 12.5px; font-weight: 700; }
+
+    .foot-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .st-sel {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      min-height: 36px;
+    }
+    .skip-btn {
+      margin-left: auto;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #f9fafb;
+      color: #0c0e12;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s, transform .2s;
+      z-index: 99;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .empty { text-align: center; padding: 40px 16px; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="top-row">
+      <div class="title">2ГИС Детейлинг · IG + WA</div>
+      <div class="prog-pill" id="prog-pill">Написал: 0 / 227</div>
+    </div>
+    <div class="chips" id="chips">
+      <button type="button" class="chip active" data-f="all">Все (227)</button>
+      <button type="button" class="chip chip-ig" data-f="ig">📸 Instagram (30)</button>
+      <button type="button" class="chip chip-wa" data-f="wav">💬 WA прямой (181)</button>
+      <button type="button" class="chip" data-f="tg">✈ Есть TG (120)</button>
+      <button type="button" class="chip" data-f="hot">🔥 Ответили</button>
+    </div>
+    <div class="sub-row">
+      <select id="city-sel" class="sel"><option value="all">Все города (227)</option><option value="Сочи">Сочи (50)</option><option value="Краснодар">Краснодар (49)</option><option value="Казань">Казань (37)</option><option value="Москва">Москва (32)</option><option value="Екатеринбург">Екатеринбург (30)</option><option value="Санкт-Петербург">Санкт-Петербург (29)</option></select>
+      <input id="q-inp" class="inp" type="search" placeholder="Поиск студии..." />
+      <button type="button" class="tpl-toggle" id="btn-tpl">Текст ▾</button>
+    </div>
+  </div>
+
+  <div class="tpl-panel" id="tpl-panel">
+    <div class="tpl-tabs" id="tpl-tabs"></div>
+    <textarea id="tpl-area" class="tpl-area"></textarea>
+  </div>
+
+  <div class="toolbar-mini">
+    <span>Показано: <strong id="shown-cnt">0</strong></span>
+    <label class="hide-toggle">
+      <input type="checkbox" id="chk-hide-sent" checked />
+      <span>Скрывать кому писал</span>
+    </label>
+  </div>
+
+  <div class="list" id="list"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+const LEADS = [{"id":"2gis-boomer66-ru","name":"Бумер","city":"Екатеринбург","rating":4.9,"reviews":765,"ig":"avtomoyka_boomer_66","wa":"79122444999","waV":true,"tg":"avtomoyka_boomer","url":"https://boomer66.ru","dom":"boomer66.ru","gis":"https://2gis.com/firm/1267165676344975","crm":[],"ppf":false,"score":100},{"id":"2gis-tormotors-ru","name":"Tor Motors","city":"Краснодар","rating":4.8,"reviews":395,"ig":"tormotors.ru","wa":"79180075135","waV":true,"tg":"tor_motors_krd","url":"https://tormotors.ru","dom":"tormotors.ru","gis":"https://2gis.com/firm/70000001092744750","crm":[],"ppf":false,"score":100},{"id":"2gis-carbase-dc-ru","name":"CarBase","city":"Санкт-Петербург","rating":4.9,"reviews":350,"ig":"carbase_dc","wa":"79990632419","waV":true,"tg":"rudakovruslan","url":"https://carbase-dc.ru","dom":"carbase-dc.ru","gis":"https://2gis.com/firm/70000001019356865","crm":[],"ppf":false,"score":100},{"id":"2gis-airaton-detailing-ru","name":"Айратон-Детейлинг","city":"Казань","rating":4.9,"reviews":286,"ig":"airaton.kzn","wa":"79656242950","waV":true,"tg":"","url":"https://airaton-detailing.ru","dom":"airaton-detailing.ru","gis":"https://2gis.com/firm/70000001038946599","crm":["YCLIENTS"],"ppf":true,"score":100},{"id":"2gis-avtoliga-kazan-com","name":"Автолига","city":"Казань","rating":5.0,"reviews":268,"ig":"avtoliga_detailing","wa":"79655968355","waV":true,"tg":"","url":"https://avtoliga-kazan.com","dom":"avtoliga-kazan.com","gis":"https://2gis.com/firm/2956015536500240","crm":[],"ppf":true,"score":100},{"id":"2gis-autohype96-ru","name":"АвтоХайп","city":"Екатеринбург","rating":5.0,"reviews":246,"ig":"autohype96","wa":"79326060780","waV":true,"tg":"autohype96","url":"https://autohype96.ru","dom":"autohype96.ru","gis":"https://2gis.com/firm/70000001031997445","crm":[],"ppf":true,"score":100},{"id":"2gis-m1serviceekb-ru","name":"М1 сервис","city":"Екатеринбург","rating":4.8,"reviews":225,"ig":"m1service_ekb","wa":"79221886050","waV":true,"tg":"m1serviceekb1","url":"https://m1serviceekb.ru","dom":"m1serviceekb.ru","gis":"https://2gis.com/firm/70000001019176446","crm":[],"ppf":false,"score":100},{"id":"2gis-redline-kuzovnoy-ru","name":"RedLine Кузовной","city":"Казань","rating":5.0,"reviews":217,"ig":"redline_kuzovnoy","wa":"79872262525","waV":true,"tg":"redline_kuzovnoy","url":"https://redline-kuzovnoy.ru","dom":"redline-kuzovnoy.ru","gis":"https://2gis.com/firm/70000001030184654","crm":[],"ppf":false,"score":100},{"id":"2gis-ekb-mrcap-ural-ru","name":"Mr. Cap","city":"Екатеринбург","rating":5.0,"reviews":198,"ig":"mrcap_ural","wa":"79024094045","waV":true,"tg":"","url":"https://ekb.mrcap-ural.ru","dom":"ekb.mrcap-ural.ru","gis":"https://2gis.com/firm/1267165676273072","crm":[],"ppf":true,"score":100},{"id":"2gis-detailinga-ru","name":"Точка Детейлинга","city":"Москва","rating":4.9,"reviews":175,"ig":"tochkadetailinga","wa":"79299991819","waV":true,"tg":"tochkadetailinga","url":"https://detailinga.ru","dom":"detailinga.ru","gis":"https://2gis.com/firm/70000001028511805","crm":[],"ppf":true,"score":100},{"id":"2gis-bigtoysclub-ru","name":"BTC | Detailing & Car Wash","city":"Екатеринбург","rating":5.0,"reviews":162,"ig":"btc__detailing","wa":"79090062006","waV":true,"tg":"btcdetailing","url":"https://bigtoysclub.ru","dom":"bigtoysclub.ru","gis":"https://2gis.com/firm/70000001100265145","crm":[],"ppf":false,"score":100},{"id":"2gis-avtoton-ekb-ru","name":"Авто Тон","city":"Екатеринбург","rating":5.0,"reviews":151,"ig":"avtoton_ekb","wa":"79221888365","waV":false,"tg":"","url":"https://avtoton-ekb.ru","dom":"avtoton-ekb.ru","gis":"https://2gis.com/firm/70000001007326227","crm":[],"ppf":true,"score":100},{"id":"2gis-auto-eagle-ru","name":"Авто-Игл","city":"Москва","rating":4.9,"reviews":101,"ig":"autoeagle","wa":"79671874477","waV":true,"tg":"auto_eagle","url":"https://auto-eagle.ru","dom":"auto-eagle.ru","gis":"https://2gis.com/firm/4504127908586635","crm":[],"ppf":false,"score":100},{"id":"2gis-mservice116-ru","name":"M service","city":"Казань","rating":4.4,"reviews":100,"ig":"m_service116","wa":"79872151717","waV":true,"tg":"","url":"https://mservice116.ru","dom":"mservice116.ru","gis":"https://2gis.com/firm/70000001023099809","crm":[],"ppf":true,"score":100},{"id":"2gis-blackbox-krd-ru","name":"Блэк Бокс","city":"Краснодар","rating":4.9,"reviews":53,"ig":"kkkke_ti","wa":"79000009336","waV":true,"tg":"blackbox_krd","url":"https://blackbox-krd.ru","dom":"blackbox-krd.ru","gis":"https://2gis.com/firm/70000001113516624","crm":[],"ppf":false,"score":100},{"id":"2gis-avantibro-ru","name":"Avanti Bro","city":"Краснодар","rating":5.0,"reviews":46,"ig":"avanti_bro","wa":"79183276000","waV":true,"tg":"avanti_bro","url":"https://avantibro.ru","dom":"avantibro.ru","gis":"https://2gis.com/firm/70000001094450913","crm":[],"ppf":true,"score":100},{"id":"2gis-goodwooddtl-ru","name":"Good wood","city":"Краснодар","rating":4.8,"reviews":33,"ig":"goodwooddtl","wa":"79385044440","waV":true,"tg":"goodwooddtl","url":"https://goodwooddtl.ru","dom":"goodwooddtl.ru","gis":"https://2gis.com/firm/70000001055115447","crm":[],"ppf":true,"score":100},{"id":"2gis-localfarbe-ru","name":"LocalFarbe","city":"Санкт-Петербург","rating":4.9,"reviews":32,"ig":"localfarbe","wa":"79219007703","waV":true,"tg":"","url":"https://localfarbe.ru","dom":"localfarbe.ru","gis":"https://2gis.com/firm/70000001007432883","crm":[],"ppf":false,"score":100},{"id":"2gis-skolik-ru","name":"Skolik","city":"Казань","rating":4.9,"reviews":24,"ig":"skolik116","wa":"79093095515","waV":true,"tg":"skolik116","url":"https://skolik.ru","dom":"skolik.ru","gis":"https://2gis.com/firm/70000001067091139","crm":[],"ppf":false,"score":100},{"id":"2gis-detailing-krasnodar-ru","name":"Pride detailing","city":"Краснодар","rating":4.8,"reviews":17,"ig":"pride.detailing_krd","wa":"79934444447","waV":true,"tg":"pride_detail","url":"https://detailing-krasnodar.ru","dom":"detailing-krasnodar.ru","gis":"https://2gis.com/firm/70000001057431843","crm":[],"ppf":true,"score":100},{"id":"2gis-cts-servise-ru","name":"Cts","city":"Сочи","rating":5.0,"reviews":16,"ig":"strong.technology","wa":"79676456308","waV":true,"tg":"ST_TechShop","url":"https://cts-servise.ru","dom":"cts-servise.ru","gis":"https://2gis.com/firm/70000001096929979","crm":[],"ppf":true,"score":100},{"id":"2gis-atg-performance-ru","name":"Atg Performance","city":"Сочи","rating":5.0,"reviews":6,"ig":"atg__performance","wa":"79881848888","waV":true,"tg":"","url":"https://atg-performance.ru","dom":"atg-performance.ru","gis":"https://2gis.com/firm/70000001079695282","crm":[],"ppf":true,"score":100},{"id":"2gis-mobilservice-ru","name":"Мобил Сервис","city":"Москва","rating":4.3,"reviews":61,"ig":"mobilservice_msk","wa":"79162582508","waV":true,"tg":"mobilservice","url":"https://mobilservice.ru","dom":"mobilservice.ru","gis":"https://2gis.com/firm/4504127908639417","crm":[],"ppf":false,"score":96},{"id":"2gis-delocenterspb-ru","name":"Дело центр","city":"Санкт-Петербург","rating":4.6,"reviews":25,"ig":"delocenter","wa":"79219010110","waV":true,"tg":"delocenterspb","url":"https://delocenterspb.ru","dom":"delocenterspb.ru","gis":"https://2gis.com/firm/70000001077034176","crm":[],"ppf":false,"score":96},{"id":"2gis-cm-avto-ru","name":"См-Авто","city":"Краснодар","rating":4.5,"reviews":15,"ig":"smavto_krd","wa":"79181230087","waV":true,"tg":"smavtokrd","url":"https://cm-avto.ru","dom":"cm-avto.ru","gis":"https://2gis.com/firm/70000001099871562","crm":[],"ppf":false,"score":96},{"id":"2gis-onhybrid-com","name":"Гибрид сервис On","city":"Краснодар","rating":4.9,"reviews":171,"ig":"onhybrid","wa":"79654664455","waV":true,"tg":"onhybridvl","url":"https://onhybrid.com","dom":"onhybrid.com","gis":"https://2gis.com/firm/70000001040164578","crm":["YCLIENTS"],"ppf":false,"score":94},{"id":"2gis-sktdetailing-ru","name":"СКТ","city":"Москва","rating":4.9,"reviews":24,"ig":"skt_detailing","wa":"79269267984","waV":true,"tg":"Sktdeteiling","url":"https://sktdetailing.ru","dom":"sktdetailing.ru","gis":"https://2gis.com/firm/4504127921146686","crm":["YCLIENTS"],"ppf":false,"score":94},{"id":"2gis-rovnie-ryki-ru","name":"Ровные руки","city":"Краснодар","rating":5.0,"reviews":580,"ig":"","wa":"79676630044","waV":true,"tg":"","url":"https://rovnie-ryki.ru","dom":"rovnie-ryki.ru","gis":"https://2gis.com/firm/70000001030648561","crm":[],"ppf":true,"score":84},{"id":"2gis-moykaterinburg-ru","name":"Мойкатеринбург","city":"Екатеринбург","rating":5.0,"reviews":463,"ig":"","wa":"79090191440","waV":true,"tg":"moykaterinburg2015","url":"https://moykaterinburg.ru","dom":"moykaterinburg.ru","gis":"https://2gis.com/firm/70000001007488943","crm":[],"ppf":true,"score":84},{"id":"2gis-d13detailing-ru","name":"D13","city":"Казань","rating":5.0,"reviews":351,"ig":"","wa":"79662403013","waV":true,"tg":"D13vkzn","url":"https://d13detailing.ru","dom":"d13detailing.ru","gis":"https://2gis.com/firm/70000001091630569","crm":[],"ppf":true,"score":84},{"id":"2gis-bluesmobil-kazan-ru","name":"Блюзмобиль","city":"Казань","rating":4.9,"reviews":306,"ig":"bluzmobil","wa":"","waV":false,"tg":"bluzmobil_kazan","url":"https://bluesmobil-kazan.ru","dom":"bluesmobil-kazan.ru","gis":"https://2gis.com/firm/2956016537098421","crm":["Bitrix24"],"ppf":true,"score":84},{"id":"2gis-focus-kazan-com","name":"Автомастерские Фокус","city":"Казань","rating":4.9,"reviews":184,"ig":"","wa":"79655918555","waV":true,"tg":"focuskirovskyi","url":"https://focus-kazan.com","dom":"focus-kazan.com","gis":"https://2gis.com/firm/70000001032434058","crm":[],"ppf":true,"score":84},{"id":"2gis-ft-cars-ru","name":"Ft cars","city":"Сочи","rating":4.9,"reviews":146,"ig":"","wa":"79882337428","waV":true,"tg":"ftcarskrd","url":"https://ft-cars.ru","dom":"ft-cars.ru","gis":"https://2gis.com/firm/70000001069345271","crm":[],"ppf":true,"score":84},{"id":"2gis-mistercar-ru","name":"MisterCar","city":"Москва","rating":4.9,"reviews":145,"ig":"","wa":"79859992619","waV":true,"tg":"MisterCar_Odincovo","url":"https://mistercar.ru","dom":"mistercar.ru","gis":"https://2gis.com/firm/70000001027074683","crm":[],"ppf":true,"score":84},{"id":"2gis-bigcarboss-com","name":"Big Boss","city":"Казань","rating":4.8,"reviews":134,"ig":"","wa":"79915105313","waV":true,"tg":"big_car_boss","url":"https://bigcarboss.com","dom":"bigcarboss.com","gis":"https://2gis.com/firm/70000001041141959","crm":[],"ppf":true,"score":84},{"id":"2gis-avtolinz116-com","name":"Автолинз116","city":"Казань","rating":4.9,"reviews":122,"ig":"","wa":"79872961985","waV":true,"tg":"avtolinz116","url":"https://avtolinz116.com","dom":"avtolinz116.com","gis":"https://2gis.com/firm/70000001040302599","crm":[],"ppf":true,"score":84},{"id":"2gis-f1detailing-ru","name":"F1","city":"Санкт-Петербург","rating":4.7,"reviews":86,"ig":"","wa":"79810282828","waV":true,"tg":"","url":"https://f1detailing.ru","dom":"f1detailing.ru","gis":"https://2gis.com/firm/5348552841639946","crm":[],"ppf":true,"score":84},{"id":"2gis-autotime96-ru","name":"Авто Тайм","city":"Екатеринбург","rating":4.9,"reviews":82,"ig":"","wa":"79089102040","waV":true,"tg":"","url":"https://autotime96.ru","dom":"autotime96.ru","gis":"https://2gis.com/firm/1267166676220028","crm":[],"ppf":true,"score":84},{"id":"2gis-avtolav-com","name":"АвтоЛав","city":"Краснодар","rating":5.0,"reviews":61,"ig":"","wa":"79180092969","waV":true,"tg":"","url":"https://avtolav.com","dom":"avtolav.com","gis":"https://2gis.com/firm/70000001041536294","crm":[],"ppf":true,"score":84},{"id":"2gis-iq-detailing-ru","name":"IQ detailing","city":"Краснодар","rating":4.9,"reviews":51,"ig":"","wa":"79885003008","waV":true,"tg":"iq_detailing","url":"https://iq-detailing.ru","dom":"iq-detailing.ru","gis":"https://2gis.com/firm/70000001043128838","crm":[],"ppf":true,"score":84},{"id":"2gis-ugang-ru","name":"Ugc detailing","city":"Екатеринбург","rating":4.7,"reviews":47,"ig":"","wa":"79630484443","waV":true,"tg":"","url":"https://ugang.ru","dom":"ugang.ru","gis":"https://2gis.com/firm/70000001075927733","crm":[],"ppf":true,"score":84},{"id":"2gis-toparttuning-ru","name":"Top Art","city":"Москва","rating":5.0,"reviews":42,"ig":"","wa":"79263107373","waV":true,"tg":"topartdetailing","url":"https://toparttuning.ru","dom":"toparttuning.ru","gis":"https://2gis.com/firm/70000001080459724","crm":[],"ppf":true,"score":84},{"id":"2gis-vinyl-jam-ru","name":"Vinyl jam","city":"Краснодар","rating":4.9,"reviews":41,"ig":"","wa":"79288844118","waV":true,"tg":"TebuevYriy","url":"https://vinyl-jam.ru","dom":"vinyl-jam.ru","gis":"https://2gis.com/firm/70000001034763872","crm":[],"ppf":true,"score":84},{"id":"2gis-autoestetika-detailing-ru","name":"Автоэстетика","city":"Краснодар","rating":5.0,"reviews":40,"ig":"","wa":"79034506686","waV":true,"tg":"autoestetika_detailing","url":"https://autoestetika-detailing.ru","dom":"autoestetika-detailing.ru","gis":"https://2gis.com/firm/70000001056420158","crm":[],"ppf":true,"score":84},{"id":"2gis-11detailing-ru","name":"11 Detailing Studio","city":"Екатеринбург","rating":5.0,"reviews":38,"ig":"","wa":"79090008969","waV":true,"tg":"Eleven_Detail","url":"https://11detailing.ru","dom":"11detailing.ru","gis":"https://2gis.com/firm/70000001100643759","crm":[],"ppf":true,"score":84},{"id":"2gis-1evel-ru","name":"Level Performance","city":"Москва","rating":5.0,"reviews":36,"ig":"","wa":"74951207767","waV":true,"tg":"levelperformance_tg","url":"https://1evel.ru","dom":"1evel.ru","gis":"https://2gis.com/firm/70000001035876907","crm":[],"ppf":true,"score":84},{"id":"2gis-ax-detail-ru","name":"AX auto detailing","city":"Краснодар","rating":5.0,"reviews":35,"ig":"","wa":"79528222225","waV":true,"tg":"","url":"https://ax-detail.ru","dom":"ax-detail.ru","gis":"https://2gis.com/firm/70000001115233548","crm":[],"ppf":true,"score":84},{"id":"2gis-mgs-tuning-studio-com","name":"MGS-Tuning","city":"Краснодар","rating":4.8,"reviews":27,"ig":"","wa":"79897774177","waV":true,"tg":"","url":"https://mgs-tuning-studio.com","dom":"mgs-tuning-studio.com","gis":"https://2gis.com/firm/70000001055872404","crm":[],"ppf":true,"score":84},{"id":"2gis-pas96-ru","name":"ProAutoStyle","city":"Екатеринбург","rating":5.0,"reviews":23,"ig":"","wa":"79126968096","waV":true,"tg":"proautostyle","url":"https://pas96.ru","dom":"pas96.ru","gis":"https://2gis.com/firm/1267165676621981","crm":[],"ppf":true,"score":84},{"id":"2gis-mojkai-ru","name":"Мойка и точка","city":"Санкт-Петербург","rating":4.6,"reviews":77,"ig":"","wa":"79930778383","waV":true,"tg":"","url":"https://mojkai.ru","dom":"mojkai.ru","gis":"https://2gis.com/firm/70000001068613402","crm":[],"ppf":true,"score":78},{"id":"2gis-kibercar-com","name":"Киберкар","city":"Москва","rating":4.5,"reviews":33,"ig":"","wa":"79264104291","waV":true,"tg":"kibercar","url":"https://kibercar.com","dom":"kibercar.com","gis":"https://2gis.com/firm/70000001042684250","crm":[],"ppf":true,"score":78},{"id":"2gis-avantsto-ru","name":"АВАНТ","city":"Краснодар","rating":4.3,"reviews":22,"ig":"","wa":"79183570303","waV":true,"tg":"avant_sto","url":"https://avantsto.ru","dom":"avantsto.ru","gis":"https://2gis.com/firm/3237490513373691","crm":[],"ppf":true,"score":78},{"id":"2gis-spriority-ru","name":"Priority service","city":"Сочи","rating":4.7,"reviews":15,"ig":"","wa":"79610660000","waV":true,"tg":"","url":"https://spriority.ru","dom":"spriority.ru","gis":"https://2gis.com/firm/70000001074594679","crm":[],"ppf":true,"score":78},{"id":"2gis-kochcao-ru","name":"KochCao","city":"Москва","rating":4.9,"reviews":14,"ig":"","wa":"79852113233","waV":true,"tg":"kochcao_detailing","url":"https://kochcao.ru","dom":"kochcao.ru","gis":"https://2gis.com/firm/70000001039382226","crm":[],"ppf":true,"score":78},{"id":"2gis-detailing-incars-ru","name":"Incars","city":"Краснодар","rating":5.0,"reviews":13,"ig":"","wa":"79034567897","waV":true,"tg":"InCarsDeteiling","url":"https://detailing-incars.ru","dom":"detailing-incars.ru","gis":"https://2gis.com/firm/70000001115661942","crm":[],"ppf":true,"score":78},{"id":"2gis-avtofiltr-motors-ru","name":"Авто фильтр","city":"Сочи","rating":4.6,"reviews":11,"ig":"","wa":"79002886222","waV":true,"tg":"","url":"https://avtofiltr-motors.ru","dom":"avtofiltr-motors.ru","gis":"https://2gis.com/firm/70000001047674866","crm":[],"ppf":true,"score":78},{"id":"2gis-proton-krd-ru","name":"Протон","city":"Краснодар","rating":4.4,"reviews":10,"ig":"","wa":"79181900109","waV":true,"tg":"Proton_krd23","url":"https://proton-krd.ru","dom":"proton-krd.ru","gis":"https://2gis.com/firm/70000001035409309","crm":[],"ppf":true,"score":78},{"id":"2gis-haydetail-khimki-ru","name":"Хай Детейлинг","city":"Москва","rating":5.0,"reviews":8,"ig":"","wa":"79099733101","waV":true,"tg":"haydetail_khimkii","url":"https://haydetail-khimki.ru","dom":"haydetail-khimki.ru","gis":"https://2gis.com/firm/70000001118188673","crm":[],"ppf":true,"score":78},{"id":"2gis-acousticstudio-ru","name":"Студия акустического комфорта","city":"Краснодар","rating":5.0,"reviews":6,"ig":"","wa":"79184345509","waV":true,"tg":"","url":"https://acousticstudio.ru","dom":"acousticstudio.ru","gis":"https://2gis.com/firm/70000001097389447","crm":[],"ppf":true,"score":78},{"id":"2gis-sochi-tonirovka-ru","name":"АкваБокс_Сочи","city":"Сочи","rating":5.0,"reviews":2,"ig":"","wa":"79137236909","waV":true,"tg":"","url":"https://sochi-tonirovka.ru","dom":"sochi-tonirovka.ru","gis":"https://2gis.com/firm/70000001038727862","crm":[],"ppf":true,"score":78},{"id":"2gis-tritoncarwash-ru","name":"Тритон","city":"Санкт-Петербург","rating":4.5,"reviews":187,"ig":"triton.detail","wa":"","waV":false,"tg":"tritoncarwash","url":"https://tritoncarwash.ru","dom":"tritoncarwash.ru","gis":"https://2gis.com/firm/70000001031823381","crm":[],"ppf":false,"score":76},{"id":"2gis-autoburo-net","name":"Автомобильное бюро Карпов","city":"Санкт-Петербург","rating":4.6,"reviews":20,"ig":"karpovburo","wa":"","waV":false,"tg":"burokarpov","url":"https://autoburo.net","dom":"autoburo.net","gis":"https://2gis.com/firm/70000001043682182","crm":[],"ppf":false,"score":76},{"id":"2gis-avtoritet-vip","name":"Авторитет","city":"Краснодар","rating":4.9,"reviews":685,"ig":"","wa":"79034111990","waV":true,"tg":"tc_avtoritet","url":"https://avtoritet.vip","dom":"avtoritet.vip","gis":"https://2gis.com/firm/70000001021701569","crm":[],"ppf":false,"score":74},{"id":"2gis-taurus-center-ru","name":"Таурус детейлинг & сервис","city":"Сочи","rating":5.0,"reviews":396,"ig":"","wa":"79882889188","waV":true,"tg":"","url":"https://taurus-center.ru","dom":"taurus-center.ru","gis":"https://2gis.com/firm/70000001028866522","crm":[],"ppf":false,"score":74},{"id":"2gis-almakauto-ru","name":"Альмак Авто","city":"Санкт-Петербург","rating":5.0,"reviews":386,"ig":"","wa":"79310014678","waV":true,"tg":"almakavto_sto","url":"https://almakauto.ru","dom":"almakauto.ru","gis":"https://2gis.com/firm/70000001034093245","crm":[],"ppf":false,"score":74},{"id":"2gis-q100-pro","name":"Q100","city":"Екатеринбург","rating":5.0,"reviews":318,"ig":"","wa":"79623864911","waV":true,"tg":"q100prodetailing","url":"https://q100.pro","dom":"q100.pro","gis":"https://2gis.com/firm/1267165677120743","crm":[],"ppf":false,"score":74},{"id":"2gis-","name":"Каретный двор","city":"Сочи","rating":5.0,"reviews":306,"ig":"","wa":"79882341001","waV":true,"tg":"","url":"https://каретныйдвор.рф","dom":"каретныйдвор.рф","gis":"https://2gis.com/firm/70000001044830519","crm":[],"ppf":false,"score":74},{"id":"2gis-parus-lada-ru","name":"Парус","city":"Казань","rating":4.9,"reviews":264,"ig":"","wa":"79600483866","waV":true,"tg":"narodservicechat","url":"https://parus.lada.ru","dom":"parus.lada.ru","gis":"https://2gis.com/firm/2956015536464420","crm":[],"ppf":false,"score":74},{"id":"2gis-acr-detailing-auto-ru","name":"Acr","city":"Екатеринбург","rating":4.8,"reviews":263,"ig":"","wa":"79220399919","waV":true,"tg":"acrdetailing","url":"https://acr-detailing-auto.ru","dom":"acr-detailing-auto.ru","gis":"https://2gis.com/firm/1267165676864401","crm":[],"ppf":false,"score":74},{"id":"2gis-carwashn1-ru","name":"Carwash №1","city":"Казань","rating":4.8,"reviews":256,"ig":"","wa":"79395090909","waV":true,"tg":"carwashn1","url":"https://carwashn1.ru","dom":"carwashn1.ru","gis":"https://2gis.com/firm/70000001045424138","crm":[],"ppf":false,"score":74},{"id":"2gis-lionauto-kzn-ru","name":"Lion Auto","city":"Казань","rating":5.0,"reviews":232,"ig":"","wa":"79534062266","waV":true,"tg":"lionautokzn","url":"https://lionauto-kzn.ru","dom":"lionauto-kzn.ru","gis":"https://2gis.com/firm/70000001063168205","crm":[],"ppf":false,"score":74},{"id":"2gis-lac-ru","name":"Lac Service","city":"Москва","rating":5.0,"reviews":208,"ig":"","wa":"79963628522","waV":true,"tg":"","url":"https://lac.ru","dom":"lac.ru","gis":"https://2gis.com/firm/70000001101043775","crm":[],"ppf":false,"score":74},{"id":"2gis-79662602202","name":"Дельфин","city":"Казань","rating":5.0,"reviews":199,"ig":"","wa":"79662602202","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/2956015536559777","crm":[],"ppf":false,"score":74},{"id":"2gis-kazan-bezpokraski116-ru","name":"Bezpokraski V8","city":"Казань","rating":5.0,"reviews":164,"ig":"","wa":"79662409313","waV":true,"tg":"bezpokraski_kazan","url":"https://kazan.bezpokraski116.ru","dom":"kazan.bezpokraski116.ru","gis":"https://2gis.com/firm/70000001039178255","crm":[],"ppf":false,"score":74},{"id":"2gis-79210980020","name":"Gidro","city":"Санкт-Петербург","rating":4.8,"reviews":164,"ig":"","wa":"79210980020","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001053137857","crm":[],"ppf":false,"score":74},{"id":"2gis-protuning-company-ru","name":"Pro-Tuning","city":"Краснодар","rating":4.7,"reviews":161,"ig":"","wa":"79280350833","waV":true,"tg":"protuning_krd","url":"https://protuning-company.ru","dom":"protuning-company.ru","gis":"https://2gis.com/firm/70000001023781079","crm":[],"ppf":false,"score":74},{"id":"2gis-de-car-auto-ru","name":"De-car","city":"Санкт-Петербург","rating":5.0,"reviews":155,"ig":"","wa":"79219333045","waV":true,"tg":"decar_studio","url":"https://de-car-auto.ru","dom":"de-car-auto.ru","gis":"https://2gis.com/firm/5348552840907118","crm":[],"ppf":false,"score":74},{"id":"2gis-mobi-drive-ru","name":"Мобидрайв","city":"Краснодар","rating":5.0,"reviews":150,"ig":"","wa":"79615015151","waV":true,"tg":"mdrive123","url":"https://mobi-drive.ru","dom":"mobi-drive.ru","gis":"https://2gis.com/firm/70000001051037304","crm":[],"ppf":false,"score":74},{"id":"2gis-79189793808","name":"Лобас Авто Кузов","city":"Краснодар","rating":5.0,"reviews":148,"ig":"","wa":"79189793808","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001100737846","crm":[],"ppf":false,"score":74},{"id":"2gis-79994177755","name":"Blanco","city":"Краснодар","rating":5.0,"reviews":138,"ig":"","wa":"79994177755","waV":true,"tg":"blancodetailing","url":"","dom":"","gis":"https://2gis.com/firm/70000001034760157","crm":[],"ppf":false,"score":74},{"id":"2gis-79586107034","name":"Чиж-Авто","city":"Краснодар","rating":4.9,"reviews":137,"ig":"","wa":"79586107034","waV":true,"tg":"chizhavtokrasnodar","url":"","dom":"","gis":"https://2gis.com/firm/3237490513229661","crm":[],"ppf":false,"score":74},{"id":"2gis-spb-aquamatic-ru","name":"Акваматик","city":"Санкт-Петербург","rating":4.9,"reviews":137,"ig":"","wa":"79626803542","waV":true,"tg":"aquamatic_spb","url":"https://spb-aquamatic.ru","dom":"spb-aquamatic.ru","gis":"https://2gis.com/firm/70000001007182540","crm":[],"ppf":false,"score":74},{"id":"2gis-79530460464","name":"АвтоТехник","city":"Екатеринбург","rating":5.0,"reviews":132,"ig":"","wa":"79530460464","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001098504799","crm":[],"ppf":false,"score":74},{"id":"2gis-asvp-su","name":"SvpGlass","city":"Москва","rating":4.9,"reviews":127,"ig":"","wa":"79154634213","waV":true,"tg":"","url":"https://asvp.su","dom":"asvp.su","gis":"https://2gis.com/firm/70000001028235008","crm":[],"ppf":false,"score":74},{"id":"2gis-79189943912","name":"Bandit Audio","city":"Краснодар","rating":4.9,"reviews":108,"ig":"","wa":"79189943912","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001064038005","crm":[],"ppf":false,"score":74},{"id":"2gis-79375781772","name":"Автомойка и детейлинг-центр","city":"Казань","rating":4.9,"reviews":106,"ig":"","wa":"79375781772","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001096955383","crm":[],"ppf":false,"score":74},{"id":"2gis-79120455151","name":"Art-Lab","city":"Екатеринбург","rating":4.9,"reviews":104,"ig":"","wa":"79120455151","waV":true,"tg":"artlabekb","url":"http://taplink.cc/artlabekb","dom":"","gis":"https://2gis.com/firm/70000001044508707","crm":[],"ppf":false,"score":74},{"id":"2gis-79662401020","name":"Bck lab","city":"Казань","rating":4.9,"reviews":97,"ig":"","wa":"79662401020","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001080220282","crm":[],"ppf":false,"score":74},{"id":"2gis-","name":"Форсаж","city":"Казань","rating":4.7,"reviews":86,"ig":"","wa":"79934160202","waV":true,"tg":"Forsageauto16","url":"https://автостудия-форсаж.рф","dom":"автостудия-форсаж.рф","gis":"https://2gis.com/firm/70000001099415903","crm":[],"ppf":false,"score":74},{"id":"2gis-leodetailingsochi-ru","name":"Leo detailing","city":"Сочи","rating":4.9,"reviews":84,"ig":"","wa":"79282457878","waV":true,"tg":"","url":"https://leodetailingsochi.ru","dom":"leodetailingsochi.ru","gis":"https://2gis.com/firm/70000001044431470","crm":[],"ppf":false,"score":74},{"id":"2gis-sto-redmotors-ru","name":"РЕД Моторс","city":"Москва","rating":4.9,"reviews":82,"ig":"","wa":"79266686224","waV":true,"tg":"","url":"https://sto-redmotors.ru","dom":"sto-redmotors.ru","gis":"https://2gis.com/firm/70000001034447188","crm":[],"ppf":false,"score":74},{"id":"2gis-16","name":"АвтоГлассСервис","city":"Казань","rating":4.8,"reviews":69,"ig":"","wa":"79520314822","waV":true,"tg":"","url":"https://автостекло16.рф","dom":"автостекло16.рф","gis":"https://2gis.com/firm/70000001027016094","crm":[],"ppf":false,"score":74},{"id":"2gis-carbase-shop-ru","name":"CarBase","city":"Сочи","rating":4.8,"reviews":69,"ig":"","wa":"79882333991","waV":true,"tg":"carbaseshop","url":"https://carbase-shop.ru","dom":"carbase-shop.ru","gis":"https://2gis.com/firm/70000001099072715","crm":[],"ppf":false,"score":74},{"id":"2gis-qmdt-ru","name":"Кварц Мастер","city":"Санкт-Петербург","rating":4.9,"reviews":62,"ig":"","wa":"79502223366","waV":true,"tg":"quartzmasterdetailing","url":"https://qmdt.ru","dom":"qmdt.ru","gis":"https://2gis.com/firm/70000001060554146","crm":[],"ppf":false,"score":74},{"id":"2gis-max-ru","name":"Pf Performance","city":"Краснодар","rating":5.0,"reviews":55,"ig":"","wa":"79001330540","waV":true,"tg":"","url":"https://max.ru","dom":"max.ru","gis":"https://2gis.com/firm/70000001103965162","crm":[],"ppf":false,"score":74},{"id":"2gis-79677708833","name":"Автостудия Дистанция116","city":"Казань","rating":4.9,"reviews":54,"ig":"","wa":"79677708833","waV":true,"tg":"di_stantsiya","url":"","dom":"","gis":"https://2gis.com/firm/70000001042687309","crm":[],"ppf":false,"score":74},{"id":"2gis-843","name":"Цех843","city":"Казань","rating":5.0,"reviews":54,"ig":"","wa":"79370008843","waV":true,"tg":"","url":"https://цех843.рф","dom":"цех843.рф","gis":"https://2gis.com/firm/70000001088749328","crm":[],"ppf":false,"score":74},{"id":"2gis-79871878121","name":"Sava motors","city":"Казань","rating":5.0,"reviews":53,"ig":"","wa":"79871878121","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001030363048","crm":[],"ppf":false,"score":74},{"id":"2gis-avtoservis-sabr-ru","name":"Sabr","city":"Казань","rating":4.7,"reviews":51,"ig":"","wa":"79872289904","waV":true,"tg":"SABRservice","url":"https://avtoservis-sabr.ru","dom":"avtoservis-sabr.ru","gis":"https://2gis.com/firm/70000001029018292","crm":[],"ppf":false,"score":74},{"id":"2gis-79122105466","name":"VinTon","city":"Екатеринбург","rating":4.7,"reviews":47,"ig":"","wa":"79122105466","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001021531073","crm":[],"ppf":false,"score":74},{"id":"2gis-79626841317","name":"Platinum garage","city":"Санкт-Петербург","rating":4.7,"reviews":43,"ig":"","wa":"79626841317","waV":true,"tg":"platinumgarage","url":"","dom":"","gis":"https://2gis.com/firm/70000001095260696","crm":[],"ppf":false,"score":74},{"id":"2gis-brontero-service-ru","name":"Brontero","city":"Екатеринбург","rating":5.0,"reviews":42,"ig":"","wa":"79234380449","waV":false,"tg":"ILYA130784","url":"https://brontero-service.ru","dom":"brontero-service.ru","gis":"https://2gis.com/firm/70000001112382545","crm":[],"ppf":true,"score":74},{"id":"2gis-79256464291","name":"Автобутик","city":"Москва","rating":5.0,"reviews":41,"ig":"","wa":"79256464291","waV":true,"tg":"tonirovka_avtobutik","url":"","dom":"","gis":"https://2gis.com/firm/70000001093867253","crm":[],"ppf":false,"score":74},{"id":"2gis-79189406218","name":"Драйв","city":"Краснодар","rating":5.0,"reviews":40,"ig":"","wa":"79189406218","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001092723341","crm":[],"ppf":false,"score":74},{"id":"2gis-79186154644","name":"Maverick","city":"Сочи","rating":4.8,"reviews":39,"ig":"","wa":"79186154644","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001066783860","crm":[],"ppf":false,"score":74},{"id":"2gis-ppf-blackton-ru","name":"Black Ton","city":"Екатеринбург","rating":5.0,"reviews":38,"ig":"","wa":"79222288816","waV":false,"tg":"blackton96","url":"https://ppf-blackton.ru","dom":"ppf-blackton.ru","gis":"https://2gis.com/firm/70000001110635701","crm":[],"ppf":true,"score":74},{"id":"2gis-jivo-chat","name":"Godes","city":"Сочи","rating":4.9,"reviews":38,"ig":"","wa":"79284521608","waV":true,"tg":"","url":"https://jivo.chat","dom":"jivo.chat","gis":"https://2gis.com/firm/70000001023091527","crm":[],"ppf":false,"score":74},{"id":"2gis-79645377777","name":"Детейлинг N1","city":"Краснодар","rating":5.0,"reviews":37,"ig":"","wa":"79645377777","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001115156133","crm":[],"ppf":false,"score":74},{"id":"2gis-legion-krasnodar-ru","name":"Легион","city":"Краснодар","rating":4.9,"reviews":36,"ig":"","wa":"79094520484","waV":true,"tg":"","url":"https://legion-krasnodar.ru","dom":"legion-krasnodar.ru","gis":"https://2gis.com/firm/70000001006918705","crm":[],"ppf":false,"score":74},{"id":"2gis-79951904147","name":"Москва","city":"Краснодар","rating":4.9,"reviews":29,"ig":"","wa":"79951904147","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001047248914","crm":[],"ppf":false,"score":74},{"id":"2gis-dentavto-ru","name":"Dent","city":"Москва","rating":4.7,"reviews":29,"ig":"","wa":"79067555623","waV":true,"tg":"","url":"https://dentavto.ru","dom":"dentavto.ru","gis":"https://2gis.com/firm/70000001006355923","crm":[],"ppf":false,"score":74},{"id":"2gis-79885082193","name":"V8","city":"Сочи","rating":4.8,"reviews":28,"ig":"","wa":"79885082193","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001067538472","crm":[],"ppf":false,"score":74},{"id":"2gis-79871857079","name":"Se-zona","city":"Казань","rating":4.9,"reviews":24,"ig":"","wa":"79871857079","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001026627803","crm":[],"ppf":false,"score":74},{"id":"2gis-79685232323","name":"К2 Премиум","city":"Сочи","rating":4.9,"reviews":22,"ig":"","wa":"79685232323","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001111714551","crm":[],"ppf":false,"score":74},{"id":"2gis-79881850333","name":"ВиаР VR","city":"Сочи","rating":5.0,"reviews":22,"ig":"","wa":"79881850333","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001055869583","crm":[],"ppf":false,"score":74},{"id":"2gis-79283332513","name":"Мир тонирования","city":"Краснодар","rating":4.9,"reviews":21,"ig":"","wa":"79283332513","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/3237490513450219","crm":[],"ppf":false,"score":74},{"id":"2gis-79385129292","name":"Dss93 Studio","city":"Краснодар","rating":5.0,"reviews":21,"ig":"","wa":"79385129292","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001109515098","crm":[],"ppf":false,"score":74},{"id":"2gis-79892702555","name":"Автомикс 555","city":"Краснодар","rating":5.0,"reviews":21,"ig":"","wa":"79892702555","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001109643554","crm":[],"ppf":false,"score":74},{"id":"2gis-online-rocketwash-me","name":"Swisstouch","city":"Санкт-Петербург","rating":4.7,"reviews":21,"ig":"","wa":"79219010101","waV":true,"tg":"swisstouch_detailing","url":"https://online.rocketwash.me","dom":"online.rocketwash.me","gis":"https://2gis.com/firm/70000001080140590","crm":[],"ppf":false,"score":74},{"id":"2gis-lord-auto-ru","name":"Лорд Сервис","city":"Краснодар","rating":4.7,"reviews":20,"ig":"","wa":"79898043092","waV":true,"tg":"","url":"https://lord-auto.ru","dom":"lord-auto.ru","gis":"https://2gis.com/firm/70000001095525792","crm":[],"ppf":false,"score":74},{"id":"2gis-79060294881","name":"Кузовщик Про","city":"Москва","rating":5.0,"reviews":20,"ig":"","wa":"79060294881","waV":true,"tg":"pavelmizrakhi","url":"","dom":"","gis":"https://2gis.com/firm/70000001101199267","crm":[],"ppf":false,"score":74},{"id":"2gis-aac-ural-ru","name":"АвтоАудиоЦентр","city":"Екатеринбург","rating":4.1,"reviews":12,"ig":"","wa":"79126069987","waV":true,"tg":"avtoaudiocentr","url":"https://aac-ural.ru","dom":"aac-ural.ru","gis":"https://2gis.com/firm/70000001114838133","crm":["Bitrix24"],"ppf":true,"score":70},{"id":"2gis-24","name":"Ton24","city":"Екатеринбург","rating":4.6,"reviews":776,"ig":"","wa":"79676396999","waV":true,"tg":"ton24ekb","url":"https://тон24.рф","dom":"тон24.рф","gis":"https://2gis.com/firm/1267166676521453","crm":[],"ppf":false,"score":68},{"id":"2gis-","name":"Фабрика","city":"Казань","rating":4.6,"reviews":565,"ig":"","wa":"79376210370","waV":true,"tg":"fabrika_carwash","url":"https://детейлингвказани.рф","dom":"детейлингвказани.рф","gis":"https://2gis.com/firm/70000001031305079","crm":[],"ppf":false,"score":68},{"id":"2gis-79180744430","name":"Триалл","city":"Краснодар","rating":4.6,"reviews":341,"ig":"","wa":"79180744430","waV":true,"tg":"triallavto","url":"","dom":"","gis":"https://2gis.com/firm/70000001029033060","crm":[],"ppf":false,"score":68},{"id":"2gis-gtadetailingsochi-ru","name":"GTA","city":"Сочи","rating":4.5,"reviews":121,"ig":"","wa":"79882395000","waV":true,"tg":"","url":"https://gtadetailingsochi.ru","dom":"gtadetailingsochi.ru","gis":"https://2gis.com/firm/70000001055214749","crm":[],"ppf":false,"score":68},{"id":"2gis-depo-sto-ru","name":"Депо","city":"Казань","rating":3.0,"reviews":105,"ig":"","wa":"79520355485","waV":true,"tg":"","url":"https://depo-sto.ru","dom":"depo-sto.ru","gis":"https://2gis.com/firm/70000001018189135","crm":[],"ppf":false,"score":68},{"id":"2gis-dim-avto23-ru","name":"Дим-авто","city":"Краснодар","rating":4.4,"reviews":99,"ig":"","wa":"79952214141","waV":true,"tg":"","url":"https://dim-avto23.ru","dom":"dim-avto23.ru","gis":"https://2gis.com/firm/3237491513611886","crm":[],"ppf":false,"score":68},{"id":"2gis-79885232222","name":"Мир автостекла","city":"Краснодар","rating":4.1,"reviews":73,"ig":"","wa":"79885232222","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/3237490513394527","crm":[],"ppf":false,"score":68},{"id":"2gis-bronton-org","name":"БРОНТОН","city":"Екатеринбург","rating":4.5,"reviews":64,"ig":"","wa":"79502057713","waV":true,"tg":"bronton_detailing_chat","url":"https://bronton.org","dom":"bronton.org","gis":"https://2gis.com/firm/1267165676801257","crm":[],"ppf":false,"score":68},{"id":"2gis-pdrgarage-ru","name":"Pdrgarage SPb","city":"Санкт-Петербург","rating":4.0,"reviews":60,"ig":"","wa":"79110358079","waV":true,"tg":"pdrspb","url":"https://pdrgarage.ru","dom":"pdrgarage.ru","gis":"https://2gis.com/firm/70000001048235226","crm":[],"ppf":false,"score":68},{"id":"2gis-79183819888","name":"ДДД","city":"Краснодар","rating":4.4,"reviews":33,"ig":"","wa":"79183819888","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001025561374","crm":[],"ppf":false,"score":68},{"id":"2gis-79992295370","name":"Мойка78","city":"Санкт-Петербург","rating":4.6,"reviews":26,"ig":"","wa":"79992295370","waV":true,"tg":"moyka78","url":"","dom":"","gis":"https://2gis.com/firm/70000001048224034","crm":[],"ppf":false,"score":68},{"id":"2gis-check-engine-service-ru","name":"Check engine","city":"Сочи","rating":4.3,"reviews":24,"ig":"","wa":"79018322233","waV":true,"tg":"","url":"https://check-engine-service.ru","dom":"check-engine-service.ru","gis":"https://2gis.com/firm/70000001027116281","crm":[],"ppf":false,"score":68},{"id":"2gis-79660142266","name":"Эстакада","city":"Санкт-Петербург","rating":4.3,"reviews":23,"ig":"","wa":"79660142266","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001052567767","crm":[],"ppf":false,"score":68},{"id":"2gis-79506466008","name":"TonHouse","city":"Екатеринбург","rating":5.0,"reviews":19,"ig":"","wa":"79506466008","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001090617072","crm":[],"ppf":false,"score":68},{"id":"2gis-79064809520","name":"RevivDtl","city":"Казань","rating":5.0,"reviews":19,"ig":"","wa":"79064809520","waV":true,"tg":"revivdtl","url":"","dom":"","gis":"https://2gis.com/firm/70000001113916648","crm":[],"ppf":false,"score":68},{"id":"2gis-chippointkzn-ru","name":"Чиппоинт","city":"Казань","rating":5.0,"reviews":19,"ig":"","wa":"79179312662","waV":true,"tg":"","url":"https://chippointkzn.ru","dom":"chippointkzn.ru","gis":"https://2gis.com/firm/70000001031911655","crm":[],"ppf":false,"score":68},{"id":"2gis-79823659888","name":"Kamal_Detailing","city":"Краснодар","rating":5.0,"reviews":19,"ig":"","wa":"79823659888","waV":true,"tg":"Kiryhaj","url":"","dom":"","gis":"https://2gis.com/firm/70000001115920390","crm":[],"ppf":false,"score":68},{"id":"2gis-79010075109","name":"РемоЛайн","city":"Краснодар","rating":4.5,"reviews":18,"ig":"","wa":"79010075109","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001116695124","crm":[],"ppf":false,"score":68},{"id":"2gis-bip-auto-ru","name":"BIP-service","city":"Москва","rating":4.4,"reviews":18,"ig":"","wa":"79264430797","waV":true,"tg":"","url":"https://bip-auto.ru","dom":"bip-auto.ru","gis":"https://2gis.com/firm/4504128908785210","crm":[],"ppf":false,"score":68},{"id":"2gis-kanwork-ru","name":"Кэнворк","city":"Санкт-Петербург","rating":4.8,"reviews":18,"ig":"","wa":"79811533932","waV":true,"tg":"bmw_kanwork","url":"https://kanwork.ru","dom":"kanwork.ru","gis":"https://2gis.com/firm/70000001041113344","crm":[],"ppf":false,"score":68},{"id":"2gis-79384575005","name":"Тm car service","city":"Сочи","rating":4.3,"reviews":18,"ig":"","wa":"79384575005","waV":true,"tg":"avtocentrtm","url":"","dom":"","gis":"https://2gis.com/firm/70000001032118085","crm":[],"ppf":false,"score":68},{"id":"2gis-79251110078","name":"Компания по ремонту автостёкол и детейлингу авто","city":"Москва","rating":5.0,"reviews":17,"ig":"","wa":"79251110078","waV":true,"tg":"histopronas","url":"","dom":"","gis":"https://2gis.com/firm/70000001110263568","crm":[],"ppf":false,"score":68},{"id":"2gis-project13246551-tilda-ws","name":"Вмятин.Нет","city":"Краснодар","rating":5.0,"reviews":17,"ig":"","wa":"79898329292","waV":true,"tg":"","url":"https://project13246551.tilda.ws","dom":"project13246551.tilda.ws","gis":"https://2gis.com/firm/70000001097397326","crm":[],"ppf":false,"score":68},{"id":"2gis-79183000147","name":"A.A.S.","city":"Сочи","rating":4.9,"reviews":17,"ig":"","wa":"79183000147","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001044247499","crm":[],"ppf":false,"score":68},{"id":"2gis-79688323616","name":"Wrap Lama","city":"Москва","rating":4.9,"reviews":16,"ig":"","wa":"79688323616","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001046911430","crm":[],"ppf":false,"score":68},{"id":"2gis-79885000119","name":"Адлер Авто","city":"Сочи","rating":4.4,"reviews":16,"ig":"","wa":"79885000119","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001080532358","crm":[],"ppf":false,"score":68},{"id":"2gis-pdr116-ru","name":"Pdr116","city":"Казань","rating":5.0,"reviews":15,"ig":"","wa":"79270417146","waV":true,"tg":"pdr116","url":"https://pdr116.ru","dom":"pdr116.ru","gis":"https://2gis.com/firm/70000001059175024","crm":[],"ppf":false,"score":68},{"id":"2gis-renovatio-service-ru","name":"Реновация","city":"Москва","rating":4.0,"reviews":15,"ig":"","wa":"79671234422","waV":true,"tg":"RenovatioMaster","url":"https://renovatio-service.ru","dom":"renovatio-service.ru","gis":"https://2gis.com/firm/4504127915500338","crm":[],"ppf":false,"score":68},{"id":"2gis-79022545323","name":"Reincar Detailing","city":"Сочи","rating":4.6,"reviews":14,"ig":"","wa":"79022545323","waV":true,"tg":"reincar_sochi","url":"","dom":"","gis":"https://2gis.com/firm/70000001051488289","crm":[],"ppf":false,"score":68},{"id":"2gis-cariver-ru","name":"Cariver","city":"Казань","rating":5.0,"reviews":13,"ig":"","wa":"79270452929","waV":true,"tg":"cariver_manager","url":"https://cariver.ru","dom":"cariver.ru","gis":"https://2gis.com/firm/70000001118573172","crm":[],"ppf":false,"score":68},{"id":"2gis-79817360282","name":"Чардж","city":"Санкт-Петербург","rating":4.7,"reviews":13,"ig":"","wa":"79817360282","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001064603152","crm":[],"ppf":false,"score":68},{"id":"2gis-auto-solo-ru","name":"Auto-Solo","city":"Казань","rating":4.9,"reviews":12,"ig":"","wa":"79868440564","waV":true,"tg":"auto_solo116","url":"https://auto-solo.ru","dom":"auto-solo.ru","gis":"https://2gis.com/firm/70000001039502363","crm":[],"ppf":false,"score":68},{"id":"2gis-detailing-v-skazke-ru","name":"В Сказке","city":"Краснодар","rating":4.6,"reviews":12,"ig":"","wa":"79964065555","waV":true,"tg":"Detailing_V_Skazke","url":"https://detailing-v-skazke.ru","dom":"detailing-v-skazke.ru","gis":"https://2gis.com/firm/70000001114285384","crm":[],"ppf":false,"score":68},{"id":"2gis-1st-garage-ru","name":"Первый Гараж","city":"Санкт-Петербург","rating":5.0,"reviews":12,"ig":"","wa":"79218710101","waV":false,"tg":"","url":"https://1st-garage.ru","dom":"1st-garage.ru","gis":"https://2gis.com/firm/70000001069889855","crm":[],"ppf":true,"score":68},{"id":"2gis-79892292682","name":"АвтоМотоМойка","city":"Сочи","rating":5.0,"reviews":12,"ig":"","wa":"79892292682","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001119384077","crm":[],"ppf":false,"score":68},{"id":"2gis-79871855005","name":"Автор","city":"Сочи","rating":5.0,"reviews":11,"ig":"","wa":"79871855005","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001083921398","crm":[],"ppf":false,"score":68},{"id":"2gis-79530436923","name":"Atmosphere Detailing Sochi","city":"Сочи","rating":5.0,"reviews":10,"ig":"","wa":"79530436923","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001090166121","crm":[],"ppf":false,"score":68},{"id":"2gis-rockwell-auto-ru","name":"Rockwell","city":"Сочи","rating":5.0,"reviews":10,"ig":"","wa":"79000092141","waV":true,"tg":"","url":"https://rockwell-auto.ru","dom":"rockwell-auto.ru","gis":"https://2gis.com/firm/70000001049698155","crm":[],"ppf":false,"score":68},{"id":"2gis-k23-detailing-ru","name":"Tuning Atelier K-23","city":"Краснодар","rating":5.0,"reviews":9,"ig":"","wa":"79881326585","waV":true,"tg":"gr_tron","url":"https://k23-detailing.ru","dom":"k23-detailing.ru","gis":"https://2gis.com/firm/70000001103445533","crm":[],"ppf":false,"score":68},{"id":"2gis-adapt-tun-ru","name":"Adapt","city":"Сочи","rating":5.0,"reviews":9,"ig":"","wa":"79996563366","waV":true,"tg":"","url":"https://adapt-tun.ru","dom":"adapt-tun.ru","gis":"https://2gis.com/firm/70000001110078908","crm":[],"ppf":false,"score":68},{"id":"2gis-79516060550","name":"Техас тюнинг шоп","city":"Сочи","rating":4.2,"reviews":9,"ig":"","wa":"79516060550","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001038671365","crm":[],"ppf":false,"score":68},{"id":"2gis-79655913434","name":"Центр по ремонту автостекл","city":"Казань","rating":5.0,"reviews":8,"ig":"","wa":"79655913434","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001118720095","crm":[],"ppf":false,"score":68},{"id":"2gis-79276755284","name":"Pandora_Alarm_Kzn","city":"Казань","rating":5.0,"reviews":8,"ig":"","wa":"79276755284","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001101052960","crm":[],"ppf":false,"score":68},{"id":"2gis-","name":"Tochka Pokraski","city":"Москва","rating":5.0,"reviews":8,"ig":"","wa":"79857573971","waV":true,"tg":"tochka_pokraski_info","url":"https://точкапокраски.рф","dom":"точкапокраски.рф","gis":"https://2gis.com/firm/70000001099961414","crm":[],"ppf":false,"score":68},{"id":"2gis-bws66-ru","name":"Bws","city":"Екатеринбург","rating":5.0,"reviews":6,"ig":"","wa":"79961894234","waV":false,"tg":"","url":"https://bws66.ru","dom":"bws66.ru","gis":"https://2gis.com/firm/70000001114079188","crm":[],"ppf":true,"score":68},{"id":"2gis-79881106619","name":"ГРС","city":"Краснодар","rating":5.0,"reviews":6,"ig":"","wa":"79881106619","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001117042358","crm":[],"ppf":false,"score":68},{"id":"2gis-katlanauto-ru","name":"Катлан авто","city":"Сочи","rating":4.0,"reviews":6,"ig":"","wa":"79189130227","waV":true,"tg":"katlanauto","url":"https://katlanauto.ru","dom":"katlanauto.ru","gis":"https://2gis.com/firm/70000001082786074","crm":[],"ppf":false,"score":68},{"id":"2gis-salon98-ru","name":"Salon_98","city":"Санкт-Петербург","rating":4.2,"reviews":5,"ig":"","wa":"79213329535","waV":true,"tg":"biryjkov_ra","url":"https://salon98.ru","dom":"salon98.ru","gis":"https://2gis.com/firm/70000001032012749","crm":[],"ppf":false,"score":68},{"id":"2gis-79650375985","name":"Virage light","city":"Санкт-Петербург","rating":5.0,"reviews":5,"ig":"","wa":"79650375985","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001065968427","crm":[],"ppf":false,"score":68},{"id":"2gis-79881540101","name":"PDRgarageSochi","city":"Сочи","rating":5.0,"reviews":5,"ig":"","wa":"79881540101","waV":true,"tg":"pdrgarage_sochi","url":"","dom":"","gis":"https://2gis.com/firm/70000001099961386","crm":[],"ppf":false,"score":68},{"id":"2gis-79881840561","name":"Olymp auto","city":"Сочи","rating":4.2,"reviews":5,"ig":"","wa":"79881840561","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001032265320","crm":[],"ppf":false,"score":68},{"id":"2gis-upgradespotstudio-ru","name":"Upgrade spot","city":"Москва","rating":5.0,"reviews":4,"ig":"","wa":"79686477556","waV":true,"tg":"","url":"https://upgradespotstudio.ru","dom":"upgradespotstudio.ru","gis":"https://2gis.com/firm/70000001048422823","crm":[],"ppf":false,"score":68},{"id":"2gis-79167561711","name":"Автомойка LuxWash","city":"Москва","rating":5.0,"reviews":4,"ig":"","wa":"79167561711","waV":true,"tg":"avtmka","url":"","dom":"","gis":"https://2gis.com/firm/70000001120068765","crm":[],"ppf":false,"score":68},{"id":"2gis-79388888171","name":"Ls Customs","city":"Сочи","rating":4.1,"reviews":4,"ig":"","wa":"79388888171","waV":true,"tg":"lscustomssochi23","url":"","dom":"","gis":"https://2gis.com/firm/70000001088260094","crm":[],"ppf":false,"score":68},{"id":"2gis-phantomdetailing-ru","name":"Фантом","city":"Сочи","rating":5.0,"reviews":4,"ig":"","wa":"79189117444","waV":true,"tg":"phantom_detailing_sochi","url":"https://phantomdetailing.ru","dom":"phantomdetailing.ru","gis":"https://2gis.com/firm/70000001074558788","crm":[],"ppf":false,"score":68},{"id":"2gis-79384707447","name":"Тонировка Rs","city":"Сочи","rating":3.2,"reviews":4,"ig":"","wa":"79384707447","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001033008562","crm":[],"ppf":false,"score":68},{"id":"2gis-79884171437","name":"Центр по ремонту вмятин без покраски","city":"Сочи","rating":5.0,"reviews":4,"ig":"","wa":"79884171437","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001045402178","crm":[],"ppf":false,"score":68},{"id":"2gis-","name":"Мос-окрас","city":"Москва","rating":5.0,"reviews":3,"ig":"","wa":"79637756775","waV":true,"tg":"mosokras","url":"https://мос-окрас.рф","dom":"мос-окрас.рф","gis":"https://2gis.com/firm/70000001064688183","crm":[],"ppf":false,"score":68},{"id":"2gis-autohollywood-ru","name":"АвтоГолливуд","city":"Москва","rating":5.0,"reviews":3,"ig":"","wa":"79099422223","waV":true,"tg":"autohollywood","url":"https://autohollywood.ru","dom":"autohollywood.ru","gis":"https://2gis.com/firm/70000001115213993","crm":[],"ppf":false,"score":68},{"id":"2gis-dubaicenter-ru","name":"Dubai Center","city":"Санкт-Петербург","rating":5.0,"reviews":3,"ig":"","wa":"79291177711","waV":true,"tg":"dubaicenterru","url":"https://dubaicenter.ru","dom":"dubaicenter.ru","gis":"https://2gis.com/firm/70000001081875482","crm":[],"ppf":false,"score":68},{"id":"2gis-79996355545","name":"Пропокрас23","city":"Сочи","rating":5.0,"reviews":3,"ig":"","wa":"79996355545","waV":true,"tg":"sig_parts","url":"","dom":"","gis":"https://2gis.com/firm/70000001118442356","crm":[],"ppf":false,"score":68},{"id":"2gis-pasimport-ru","name":"Проджект Авто Селл","city":"Москва","rating":5.0,"reviews":2,"ig":"","wa":"79035655045","waV":true,"tg":"project_auto_sel","url":"https://pasimport.ru","dom":"pasimport.ru","gis":"https://2gis.com/firm/70000001118794760","crm":[],"ppf":false,"score":68},{"id":"2gis-79189000911","name":"Авто-тех Wash","city":"Сочи","rating":5.0,"reviews":2,"ig":"","wa":"79189000911","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001113167722","crm":[],"ppf":false,"score":68},{"id":"2gis-detaling-academy-ru","name":"Академия","city":"Москва","rating":5.0,"reviews":1,"ig":"","wa":"79168837978","waV":false,"tg":"","url":"https://detaling-academy.ru","dom":"detaling-academy.ru","gis":"https://2gis.com/firm/70000001119061903","crm":[],"ppf":true,"score":68},{"id":"2gis-poweryard-ru","name":"Power yard","city":"Санкт-Петербург","rating":5.0,"reviews":1,"ig":"","wa":"79013755775","waV":true,"tg":"poweryardspb","url":"https://poweryard.ru","dom":"poweryard.ru","gis":"https://2gis.com/firm/70000001110828018","crm":[],"ppf":false,"score":68},{"id":"2gis-topshine-auto-ru","name":"Top Shine","city":"Москва","rating":0.0,"reviews":0,"ig":"","wa":"79998535202","waV":false,"tg":"topshine_auto","url":"https://topshine-auto.ru","dom":"topshine-auto.ru","gis":"https://2gis.com/firm/70000001118133492","crm":[],"ppf":true,"score":68},{"id":"2gis-79630887777","name":"Ressochi","city":"Сочи","rating":0.0,"reviews":0,"ig":"","wa":"79630887777","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001043704455","crm":[],"ppf":false,"score":68},{"id":"2gis-79885018020","name":"Studio pride","city":"Сочи","rating":0.0,"reviews":0,"ig":"","wa":"79885018020","waV":true,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001050209813","crm":[],"ppf":false,"score":68},{"id":"2gis-kzn-ugona-net","name":"Угона.нет","city":"Казань","rating":4.8,"reviews":26,"ig":"","wa":"79600482254","waV":true,"tg":"ugonanet1","url":"https://kzn.ugona.net","dom":"kzn.ugona.net","gis":"https://2gis.com/firm/2956015537311374","crm":["Bitrix24"],"ppf":false,"score":66},{"id":"2gis-zacar-ru","name":"ZaCar","city":"Екатеринбург","rating":4.9,"reviews":738,"ig":"","wa":"79024099484","waV":false,"tg":"","url":"https://zacar.ru","dom":"zacar.ru","gis":"https://2gis.com/firm/1267165676387803","crm":[],"ppf":false,"score":64},{"id":"2gis-79530557911","name":"911","city":"Екатеринбург","rating":4.7,"reviews":280,"ig":"","wa":"79530557911","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/1267165677066433","crm":[],"ppf":false,"score":64},{"id":"2gis-globus-tuning-ru","name":"Глобус","city":"Краснодар","rating":4.9,"reviews":159,"ig":"","wa":"79385440568","waV":false,"tg":"globus_tuning","url":"https://globus-tuning.ru","dom":"globus-tuning.ru","gis":"https://2gis.com/firm/3237490513227274","crm":[],"ppf":false,"score":64},{"id":"2gis-79395031643","name":"Smart detailing & carwash","city":"Казань","rating":4.8,"reviews":136,"ig":"","wa":"79395031643","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001031135915","crm":[],"ppf":false,"score":64},{"id":"2gis-79959428101","name":"Car House","city":"Казань","rating":4.9,"reviews":99,"ig":"","wa":"79959428101","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001114612703","crm":[],"ppf":false,"score":64},{"id":"2gis-79937735771","name":"Detailing House","city":"Екатеринбург","rating":4.9,"reviews":67,"ig":"","wa":"79937735771","waV":false,"tg":"detailinghouseekb","url":"","dom":"","gis":"https://2gis.com/firm/70000001086986002","crm":[],"ppf":false,"score":64},{"id":"2gis-auto-spa-detailing-ru","name":"AutoSPA","city":"Екатеринбург","rating":4.9,"reviews":57,"ig":"","wa":"79655161311","waV":false,"tg":"autospa96","url":"https://auto-spa-detailing.ru","dom":"auto-spa-detailing.ru","gis":"https://2gis.com/firm/70000001078521696","crm":[],"ppf":false,"score":64},{"id":"2gis-glass911-ru","name":"Glass911","city":"Екатеринбург","rating":4.9,"reviews":48,"ig":"","wa":"79126970911","waV":false,"tg":"","url":"https://glass911.ru","dom":"glass911.ru","gis":"https://2gis.com/firm/70000001104905398","crm":[],"ppf":false,"score":64},{"id":"2gis-79288521888","name":"Сила Химии","city":"Сочи","rating":4.9,"reviews":37,"ig":"","wa":"79288521888","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001101974430","crm":[],"ppf":false,"score":64},{"id":"2gis-","name":"СВ-детейлинг","city":"Москва","rating":5.0,"reviews":35,"ig":"","wa":"79161970220","waV":false,"tg":"svdetailing2026","url":"https://св-детейлинг.рф","dom":"св-детейлинг.рф","gis":"https://2gis.com/firm/70000001117313967","crm":[],"ppf":false,"score":64},{"id":"2gis-79221730257","name":"КузовМастер","city":"Екатеринбург","rating":5.0,"reviews":22,"ig":"","wa":"79221730257","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001116219146","crm":[],"ppf":false,"score":64},{"id":"2gis-79122533344","name":"Наф Наф","city":"Екатеринбург","rating":3.4,"reviews":161,"ig":"","wa":"79122533344","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/1267165676728002","crm":[],"ppf":false,"score":58},{"id":"2gis-pin-avto-ru","name":"Пин-Авто","city":"Краснодар","rating":4.4,"reviews":93,"ig":"","wa":"79892989017","waV":false,"tg":"","url":"https://pin-avto.ru","dom":"pin-avto.ru","gis":"https://2gis.com/firm/70000001025520966","crm":[],"ppf":false,"score":58},{"id":"2gis-bazcarcenter-ru","name":"BazCar","city":"Санкт-Петербург","rating":4.5,"reviews":36,"ig":"","wa":"79217700757","waV":false,"tg":"BazCarSTO","url":"https://bazcarcenter.ru","dom":"bazcarcenter.ru","gis":"https://2gis.com/firm/70000001104101648","crm":[],"ppf":false,"score":58},{"id":"2gis-79286657646","name":"Автомойка","city":"Сочи","rating":3.0,"reviews":18,"ig":"","wa":"79286657646","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001094185647","crm":[],"ppf":false,"score":58},{"id":"2gis-79183655959","name":"Авм Детейлинг","city":"Краснодар","rating":5.0,"reviews":16,"ig":"","wa":"79183655959","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001113477036","crm":[],"ppf":false,"score":58},{"id":"2gis-79655978223","name":"Ак Селект","city":"Казань","rating":5.0,"reviews":13,"ig":"","wa":"79655978223","waV":false,"tg":"ak_select","url":"","dom":"","gis":"https://2gis.com/firm/70000001116447619","crm":[],"ppf":false,"score":58},{"id":"2gis-79388778001","name":"Академия Авто","city":"Сочи","rating":5.0,"reviews":13,"ig":"","wa":"79388778001","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001095195687","crm":[],"ppf":false,"score":58},{"id":"2gis-blackdetailing-tb-ru","name":"Black","city":"Сочи","rating":4.8,"reviews":11,"ig":"","wa":"79669969522","waV":false,"tg":"black_detailing_sochi","url":"https://blackdetailing.tb.ru","dom":"blackdetailing.tb.ru","gis":"https://2gis.com/firm/70000001043591658","crm":[],"ppf":false,"score":58},{"id":"2gis-79885896760","name":"Ninja","city":"Сочи","rating":5.0,"reviews":10,"ig":"","wa":"79885896760","waV":false,"tg":"ninja_detailing","url":"","dom":"","gis":"https://2gis.com/firm/70000001114023107","crm":[],"ppf":false,"score":58},{"id":"2gis-79667775850","name":"Гортопавто","city":"Сочи","rating":5.0,"reviews":10,"ig":"","wa":"79667775850","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001075156158","crm":[],"ppf":false,"score":58},{"id":"2gis-79927770377","name":"Гараж 95","city":"Сочи","rating":4.7,"reviews":10,"ig":"","wa":"79927770377","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001102877365","crm":[],"ppf":false,"score":58},{"id":"2gis-79801426643","name":"Kent","city":"Сочи","rating":5.0,"reviews":8,"ig":"","wa":"79801426643","waV":false,"tg":"detailing_studio_kent","url":"","dom":"","gis":"https://2gis.com/firm/70000001118997878","crm":[],"ppf":false,"score":58},{"id":"2gis-godtouch-ru","name":"GodTouch detailing","city":"Санкт-Петербург","rating":5.0,"reviews":6,"ig":"","wa":"79522271160","waV":false,"tg":"","url":"https://godtouch.ru","dom":"godtouch.ru","gis":"https://2gis.com/firm/70000001051695926","crm":[],"ppf":false,"score":58},{"id":"2gis-wrapcar-ru","name":"Wrapcar","city":"Москва","rating":5.0,"reviews":5,"ig":"","wa":"79933580313","waV":false,"tg":"wrapcarrf","url":"https://wrapcar.ru","dom":"wrapcar.ru","gis":"https://2gis.com/firm/70000001110644519","crm":[],"ppf":false,"score":58},{"id":"2gis-79531777770","name":"Камора","city":"Санкт-Петербург","rating":5.0,"reviews":4,"ig":"","wa":"79531777770","waV":false,"tg":"kamora_kolpino","url":"","dom":"","gis":"https://2gis.com/firm/70000001075708514","crm":[],"ppf":false,"score":58},{"id":"2gis-79313040480","name":"Wheel Deal","city":"Санкт-Петербург","rating":5.0,"reviews":4,"ig":"","wa":"79313040480","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001102584700","crm":[],"ppf":false,"score":58},{"id":"2gis-79220400472","name":"Kartel","city":"Краснодар","rating":5.0,"reviews":3,"ig":"","wa":"79220400472","waV":false,"tg":"kartel_d23","url":"","dom":"","gis":"https://2gis.com/firm/70000001118957584","crm":[],"ppf":false,"score":58},{"id":"2gis-","name":"Правша","city":"Краснодар","rating":3.7,"reviews":3,"ig":"","wa":"79917790148","waV":false,"tg":"pravsha_krd","url":"https://детейлинг-правша.рф","dom":"детейлинг-правша.рф","gis":"https://2gis.com/firm/70000001103994113","crm":[],"ppf":false,"score":58},{"id":"2gis-79952666005","name":"3D Detailing","city":"Сочи","rating":5.0,"reviews":3,"ig":"","wa":"79952666005","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001120231290","crm":[],"ppf":false,"score":58},{"id":"2gis-stage98-ru","name":"Стейдж","city":"Санкт-Петербург","rating":5.0,"reviews":2,"ig":"","wa":"79812624000","waV":false,"tg":"stage_carwash","url":"https://stage98.ru","dom":"stage98.ru","gis":"https://2gis.com/firm/70000001118074063","crm":[],"ppf":false,"score":58},{"id":"2gis-zonapolirovki-insales-site","name":"Зона Полировки","city":"Москва","rating":5.0,"reviews":1,"ig":"","wa":"79163268825","waV":false,"tg":"zona_polirovki","url":"https://zonapolirovki.insales.site","dom":"zonapolirovki.insales.site","gis":"https://2gis.com/firm/70000001054276622","crm":[],"ppf":false,"score":58},{"id":"2gis-79881555957","name":"City Car","city":"Сочи","rating":1.4,"reviews":1,"ig":"","wa":"79881555957","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001032572538","crm":[],"ppf":false,"score":58},{"id":"2gis-79066734246","name":"Лощильня","city":"Москва","rating":0.0,"reviews":0,"ig":"","wa":"79066734246","waV":false,"tg":"bosslkp","url":"","dom":"","gis":"https://2gis.com/firm/70000001118300542","crm":[],"ppf":false,"score":58},{"id":"2gis-79676404449","name":"Friends auto detailing","city":"Сочи","rating":0.0,"reviews":0,"ig":"","wa":"79676404449","waV":false,"tg":"","url":"","dom":"","gis":"https://2gis.com/firm/70000001119865136","crm":[],"ppf":false,"score":58},{"id":"2gis-parallel-group-pro","name":"Параллель Групп","city":"Сочи","rating":0.0,"reviews":0,"ig":"","wa":"79952208000","waV":false,"tg":"parallel_car_group","url":"https://parallel-group.pro","dom":"parallel-group.pro","gis":"https://2gis.com/firm/70000001104368614","crm":[],"ppf":false,"score":58}];
+const DEMO_URL = 'https://rd-tuning-crm.onrender.com/';
+const STORAGE_KEY = 'leads_2gis_mobile_v1';
+
+const TEMPLATES = [
+  {
+    id: 'main',
+    label: '1. Плёнка + маржа + TG',
+    text: 'Добрый день! Сделал для детейлинг-студий простую систему учёта (сайт и Telegram-бот): мастер с телефона вносит расход плёнки и обрезки по машине, а у вас сразу видны загрузка боксов, остатки рулонов и чистая маржа по каждому авто. Телефоны клиентов и касса от мастеров скрыты.\n\nМогу скинуть живое демо под «{name}», потыкаете прямо с телефона. Прислать?'
+  },
+  {
+    id: 'short',
+    label: '2. Короткий (для IG)',
+    text: 'Добрый день! Собрал систему для детейлинга с привязкой к Telegram: видно занятые боксы, реальный расход плёнки по рулонам и чистую маржу по каждой машине, плюс закрытый доступ для мастеров без цен и телефонов клиентов.\n\nСкинуть живое демо под «{name}», глянете?'
+  },
+  {
+    id: 'nocrm',
+    label: '3. Без абонентки',
+    text: 'Добрый день! Делаю под детейлинг-студии простую замену таблицам и громоздким CRM (без ежемесячной платы за сотрудников): загрузка боксов, склад плёнки со списанием метража, чистая маржа по машине и свой вход для мастеров в Telegram.\n\nМогу кинуть ссылку на живое демо под «{name}», посмотрите?'
+  },
+  {
+    id: 'demo',
+    label: '4. Ответ «Вот демо»',
+    text: 'Добрый день! Вот живое демо под «{name}», откроется с телефона и компьютера:\n{demo_url}\n\nВнутри 4 бокса сверху, карточки машин с фото «до / после» и схемой кузова (можно прямо тыкать по списку деталей), «Склад плёнки» со списанием метража и расчётом маржи, и отдельный режим «Мастер» без закупок и телефонов клиентов. К базе привязан Telegram-бот @rd_tuningbot (/start).\n\nСистему делаю индивидуально под каждую студию. Гляньте, как вам формат?'
+  }
+];
+
+let st = {};
+try { st = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+let curFilter = 'all';
+let curCity = 'all';
+let curQ = '';
+let hideSent = true;
+let curTplId = TEMPLATES[0].id;
+let tplText = TEMPLATES[0].text;
+
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch {} }
+function getSt(id) { return st[id] || 'new'; }
+function setSt(id, v) { st[id] = v; save(); render(); }
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+async function copy(txt) {
+  try { await navigator.clipboard.writeText(txt); } catch {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+}
+
+function msgFor(l) {
+  const dUrl = DEMO_URL + '?brand=' + encodeURIComponent(l.name);
+  return tplText.replace(/\{name\}/g, l.name).replace(/\{demo_url\}/g, dUrl);
+}
+
+function fmtPhone(p) {
+  if (!p || p.length !== 11) return p ? '+' + p : '';
+  return '+7 (' + p.slice(1,4) + ') ' + p.slice(4,7) + '-' + p.slice(7,9) + '-' + p.slice(9,11);
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderTpls() {
+  const wrap = document.getElementById('tpl-tabs');
+  wrap.innerHTML = '';
+  TEMPLATES.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tpl-tab' + (t.id === curTplId ? ' active' : '');
+    b.textContent = t.label;
+    b.onclick = () => {
+      curTplId = t.id;
+      tplText = t.text;
+      document.getElementById('tpl-area').value = tplText;
+      renderTpls();
+    };
+    wrap.appendChild(b);
+  });
+}
+
+function matches(l) {
+  const s = getSt(l.id);
+  if (curFilter === 'hot') {
+    if (s !== 'hot') return false;
+  } else {
+    if (hideSent && (s === 'sent' || s === 'skip')) return false;
+    if (curFilter === 'ig' && !l.ig) return false;
+    if (curFilter === 'wav' && !l.waV) return false;
+    if (curFilter === 'tg' && !l.tg) return false;
+  }
+  if (curCity !== 'all' && l.city !== curCity) return false;
+  if (curQ) {
+    const hay = [l.name, l.city, l.ig, l.wa, l.tg, l.dom].join(' ').toLowerCase();
+    if (!hay.includes(curQ)) return false;
+  }
+  return true;
+}
+
+function render() {
+  const sentCnt = LEADS.filter(l => getSt(l.id) === 'sent' || getSt(l.id) === 'hot').length;
+  document.getElementById('prog-pill').textContent = 'Написал: ' + sentCnt + ' / ' + LEADS.length;
+
+  const items = LEADS.filter(matches);
+  document.getElementById('shown-cnt').textContent = items.length;
+  const list = document.getElementById('list');
+
+  if (!items.length) {
+    list.innerHTML = '<div class="empty">По этому фильтру пусто. Снимите галочку «Скрывать кому писал» или выберите другой город.</div>';
+    return;
+  }
+
+  // Render up to 120 cards at once for instant smooth phone scrolling
+  list.innerHTML = '';
+  items.slice(0, 120).forEach(l => {
+    const s = getSt(l.id);
+    const card = document.createElement('article');
+    card.className = 'card st-' + s;
+
+    const badges = [];
+    if (l.rating) badges.push('<span class="bd bd-rate">★ ' + l.rating.toFixed(1) + ' (' + l.reviews + ')</span>');
+    if (l.ig) badges.push('<span class="bd bd-ig">IG</span>');
+    if (l.ppf) badges.push('<span class="bd bd-ppf">PPF</span>');
+    if (l.crm && l.crm.length) badges.push('<span class="bd bd-crm">' + esc(l.crm.join('+')) + '</span>');
+
+    const infoParts = [];
+    if (l.ig) infoParts.push('IG: <strong>@' + esc(l.ig) + '</strong>');
+    if (l.wa) infoParts.push('WA: <strong>' + esc(fmtPhone(l.wa)) + '</strong>' + (l.waV ? ' ✓' : ''));
+    if (l.tg) infoParts.push('TG: <strong>@' + esc(l.tg) + '</strong>');
+
+    const hasBothMain = Boolean(l.ig && l.wa);
+    card.innerHTML = `
+      <div class="c-head">
+        <div>
+          <div class="c-name">${esc(l.name)}</div>
+          <div class="c-meta">
+            <span>${esc(l.city)}</span>
+            ${l.dom ? '<span>·</span><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.dom) + '</a>' : ''}
+            ${l.gis ? '<span>·</span><a href="' + esc(l.gis) + '" target="_blank" rel="noopener">2ГИС</a>' : ''}
+          </div>
+        </div>
+        <div class="c-badges">${badges.join('')}</div>
+      </div>
+      <div class="c-info">${infoParts.join(' &nbsp;·&nbsp; ')}</div>
+      <div class="btn-row ${hasBothMain ? '' : 'single'}">
+        ${l.ig ? '<button type="button" class="cta cta-ig" data-act="ig">📸 Instagram</button>' : ''}
+        ${l.wa ? '<button type="button" class="cta cta-wa" data-act="wa">💬 WhatsApp' + (l.waV ? ' ✓' : '') + '</button>' : ''}
+      </div>
+      <div class="btn-row">
+        ${l.tg ? '<button type="button" class="cta cta-tg" data-act="tg">✈ Telegram</button>' : '<button type="button" class="cta cta-ghost" data-act="demo">🔗 Демо под них</button>'}
+        <button type="button" class="cta cta-ghost" data-act="copy">📋 Копировать текст</button>
+      </div>
+      <div class="foot-row">
+        <select class="st-sel" data-act="st">
+          <option value="new" ${s==='new'?'selected':''}>Новый</option>
+          <option value="sent" ${s==='sent'?'selected':''}>Написал ✓</option>
+          <option value="hot" ${s==='hot'?'selected':''}>Ответили 🔥</option>
+          <option value="skip" ${s==='skip'?'selected':''}>Пропустить</option>
+        </select>
+        <button type="button" class="skip-btn" data-act="skip">Скрыть</button>
+      </div>
+    `;
+
+    const igBtn = card.querySelector('[data-act="ig"]');
+    if (igBtn) igBtn.onclick = async () => {
+      await copy(msgFor(l));
+      if (getSt(l.id) === 'new') setSt(l.id, 'sent');
+      toast('Текст скопирован! Вставь в Директ @' + l.ig);
+      window.open('https://instagram.com/' + encodeURIComponent(l.ig), '_blank', 'noopener');
+    };
+
+    const waBtn = card.querySelector('[data-act="wa"]');
+    if (waBtn) waBtn.onclick = async () => {
+      const txt = msgFor(l);
+      await copy(txt);
+      if (getSt(l.id) === 'new') setSt(l.id, 'sent');
+      toast('Открываю WhatsApp (' + l.name + ')');
+      window.open('https://wa.me/' + l.wa + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    };
+
+    const tgBtn = card.querySelector('[data-act="tg"]');
+    if (tgBtn) tgBtn.onclick = async () => {
+      await copy(msgFor(l));
+      if (getSt(l.id) === 'new') setSt(l.id, 'sent');
+      toast('Текст скопирован! Вставь в @' + l.tg);
+      window.open('https://t.me/' + encodeURIComponent(l.tg), '_blank', 'noopener');
+    };
+
+    const demoBtn = card.querySelector('[data-act="demo"]');
+    if (demoBtn) demoBtn.onclick = async () => {
+      const u = DEMO_URL + '?brand=' + encodeURIComponent(l.name);
+      await copy(u);
+      toast('Демо-ссылка скопирована');
+    };
+
+    card.querySelector('[data-act="copy"]').onclick = async () => {
+      await copy(msgFor(l));
+      toast('Текст для «' + l.name + '» скопирован');
+    };
+    card.querySelector('[data-act="st"]').onchange = (e) => setSt(l.id, e.target.value);
+    card.querySelector('[data-act="skip"]').onclick = () => setSt(l.id, 'skip');
+
+    list.appendChild(card);
+  });
+}
+
+document.getElementById('tpl-area').value = tplText;
+document.getElementById('tpl-area').oninput = (e) => { tplText = e.target.value; };
+document.getElementById('btn-tpl').onclick = () => document.getElementById('tpl-panel').classList.toggle('open');
+document.getElementById('city-sel').onchange = (e) => { curCity = e.target.value; render(); };
+document.getElementById('q-inp').oninput = (e) => { curQ = e.target.value.trim().toLowerCase(); render(); };
+document.getElementById('chk-hide-sent').onchange = (e) => { hideSent = e.target.checked; render(); };
+document.querySelectorAll('#chips .chip').forEach(ch => {
+  ch.onclick = () => {
+    document.querySelectorAll('#chips .chip').forEach(x => x.classList.remove('active'));
+    ch.classList.add('active');
+    curFilter = ch.dataset.f;
+    render();
+  };
+});
+
+renderTpls();
+render();
+  </script>
+</body>
+</html>
