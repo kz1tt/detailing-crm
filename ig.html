@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Instagram Лиды — Ремонт под ключ (13 проверенных) + Демо сайтов</title>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --card: #161920;
+      --card2: #1f232d;
+      --border: rgba(255,255,255,0.09);
+      --text: #f3f4f6;
+      --muted: #9aa0ab;
+      --accent: #fa6127;
+      --ig: #db2777;
+      --tg: #0284c7;
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; padding: 0 0 calc(32px + env(safe-area-inset-bottom));
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(12,14,18,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 12px 14px;
+    }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+      background: rgba(52,211,153,0.14); color: var(--ok); border: 1px solid rgba(52,211,153,0.3);
+      white-space: nowrap;
+    }
+    .demos-bar {
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 10px;
+    }
+    .demos-bar::-webkit-scrollbar { display: none; }
+    .demo-link {
+      flex: none; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      padding: 7px 11px; border-radius: 10px; background: var(--card2); color: #fff;
+      border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px;
+    }
+    .demo-link.hot { background: rgba(250,97,39,0.18); border-color: rgba(250,97,39,0.45); color: #ffb08f; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: none; border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: #f3f4f6; color: #0c0e12; border-color: #f3f4f6; }
+
+    .wrap { max-width: 780px; margin: 12px auto 0; padding: 0 12px; display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; transition: opacity 0.2s;
+    }
+    .card.done { opacity: 0.48; border-color: rgba(52,211,153,0.28); }
+    .c-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .handle { font-size: 16px; font-weight: 800; color: #fff; text-decoration: none; }
+    .handle:hover { color: var(--accent); }
+    .meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      flex: none; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 8px;
+      background: rgba(250,97,39,0.16); color: #ffa07a; border: 1px solid rgba(250,97,39,0.35);
+    }
+    .badge.low { background: rgba(251,191,36,0.14); color: #fde68a; border-color: rgba(251,191,36,0.32); }
+    .obs {
+      font-size: 13px; color: #d1d5db; background: var(--card2); border-radius: 10px;
+      padding: 9px 11px; margin-bottom: 10px; line-height: 1.45;
+    }
+    .obs b { color: #fff; }
+    .msg-box {
+      background: #101319; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 11px; font-size: 13px; line-height: 1.48; color: #e5e7eb;
+      white-space: pre-wrap; margin-bottom: 10px;
+    }
+    .msg-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 5px; display: flex; justify-content: space-between; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      border: 0; border-radius: 11px; padding: 11px 10px; font-size: 13px; font-weight: 800;
+      cursor: pointer; text-align: center; text-decoration: none; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px; color: #fff;
+    }
+    .btn-ig { background: linear-gradient(135deg, #db2777, #ea580c); grid-column: 1 / -1; }
+    .btn-demo { background: var(--card2); border: 1px solid var(--border); }
+    .btn-tg { background: #0284c7; }
+    .btn-ok { background: rgba(52,211,153,0.14); color: var(--ok); border: 1px solid rgba(52,211,153,0.35); }
+    .btn-ok.active { background: #10b981; color: #052e16; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #f3f4f6; color: #0c0e12; font-weight: 800; font-size: 13.5px;
+      padding: 11px 18px; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      transition: transform 0.25s; z-index: 90; pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="top-row">
+      <div class="title">📸 Instagram Лиды · Ремонт под ключ</div>
+      <div class="pill" id="progPill">0 / 13 написал</div>
+    </div>
+    <div class="demos-bar">
+      <a class="demo-link hot" href="./remont/" target="_blank">🔨 Демо: Ремонт ↗</a>
+      <a class="demo-link hot" href="./mebel/" target="_blank">🪑 Демо: Мебель/Кухни ↗</a>
+      <a class="demo-link" href="https://rd-tuning-crm.onrender.com/" target="_blank">🚗 Детейлинг CRM ↗</a>
+    </div>
+    <div class="chips" id="filterChips">
+      <button class="chip active" data-f="all">Все (13)</button>
+      <button class="chip" data-f="high">🔥 Топ просмотры (8)</button>
+      <button class="chip" data-f="low">📌 Мало охватов (5)</button>
+      <button class="chip" data-f="todo">Не писал</button>
+      <button class="chip" data-f="done">Написал</button>
+    </div>
+  </div>
+
+  <div class="wrap" id="listWrap"></div>
+  <div class="toast" id="toast">Скопировано!</div>
+
+  <script>
+    const DEMO_BASE = 'https://kz1tt.github.io/detailing-crm/remont/';
+    const LEADS = [
+      {
+        handle: 'stroy_remont_krasnodar',
+        brand: 'Строй Ремонт',
+        city: 'Краснодар',
+        cur: 'RUB',
+        followers: '11,2 тыс.',
+        tg: 'https://t.me/strkrd',
+        angle: 'high',
+        badge: '🔥 Reels 75к+ · 46 комментов',
+        obs: 'Свежие Reels 13–15 дек 2026 (75,1к / 42,9к / 36,9к / 34к просмотров), куча вопросов в комментах. В шапке только TG, ВК, YouTube — <b>сайта нет</b>.',
+        msg1: 'Добрый день! Увидел ваши Reels по ремонту в Краснодаре — отличные просмотры и живые вопросы под роликами. Подскажите, не утомляет всем вручную отвечать в директе по примерным ценам за квадрат, раз сайта с калькулятором нет?',
+      },
+      {
+        handle: 'remont_hub.by',
+        brand: 'Remont Hub',
+        city: 'Минск',
+        cur: 'BYN',
+        followers: '3 001',
+        tg: '',
+        angle: 'high',
+        badge: '🔥 Reels 209к · 98 комментов!',
+        obs: 'Reels 209к и 135к просмотров, <b>98 комментариев с вопросами «Как оставить заявку на ремонт?» и «Эта цена с работой?»</b>. В шапке только Threads — сайта нет.',
+        msg1: 'Добрый день! Видел ваши ролики по ремонту в Минске — под одним почти сотня вопросов «как оставить заявку» и про цену. Подскажите, заявки сейчас вручную в директе разгребаете, без сайта с калькулятором?',
+      },
+      {
+        handle: 'yutservice_',
+        brand: 'Уют Сервис',
+        city: 'Минск',
+        cur: 'BYN',
+        followers: '3 441',
+        tg: 'https://t.me/yutservice1',
+        angle: 'high',
+        badge: '🔥 Reels 69,8к · пост 21 дек',
+        obs: 'Очень живой аккаунт (Reels 21 дек 2026, просмотры 69,8к и 60,9к), ремонт вторички и санузлов под ключ. В шапке только Telegram — <b>сайта нет</b>.',
+        msg1: 'Добрый день! Видел ваши свежие Reels по ремонту в Минске на 60+ тысяч просмотров. Подскажите, сильно много в директ и Telegram пишут просто «сколько стоит ремонт»? Или уже успеваете всех вручную просчитывать?',
+      },
+      {
+        handle: 'stylish_repair',
+        brand: 'Stylish Repair',
+        city: 'Москва и МО',
+        cur: 'RUB',
+        followers: '61,1 тыс.',
+        tg: 'https://t.me/stylish_repair_official',
+        angle: 'high',
+        badge: '🔥 61к подписчиков · пост 21 дек',
+        obs: 'Крупный живой аккаунт (Reels 21 дек 2026, 31,7к и 8,5к просмотров), ремонт + дизайн + комплектация в Москве. Заявки только в Direct/TG — <b>сайта нет</b>.',
+        msg1: 'Добрый день! У вас классные работы по ремонту в Москве и сильный поток с Reels. Подскажите, а принципиально не делаете сайт с онлайн-калькулятором и портфолио, или просто руки не дошли? В директе, наверное, много однотипных вопросов про цену.',
+      },
+      {
+        handle: 'epoha_remonta',
+        brand: 'Эпоха Ремонта',
+        city: 'Ростов-на-Дону',
+        cur: 'RUB',
+        followers: '9 889',
+        tg: 'https://t.me/epoha_remonta_61',
+        angle: 'high',
+        badge: '🔥 Reels 918к / 108к!',
+        obs: 'Артём Абрамов (Ростов / Москва). Огромные просмотры Reels: 918к, 108к, 102к. В шапке только Telegram и Threads — <b>сайта нет</b>.',
+        msg1: 'Артём, добрый день! Видел ваши Reels по ремонту — ролики на сотни тысяч залетают. Подскажите, не заваливают директ и Telegram однотипными вопросами «сколько выйдет ремонт моей квартиры»? Сайт с калькулятором не ставили, чтобы отсеивать нецелевых?',
+      },
+      {
+        handle: 'otdelka_v.minske',
+        brand: 'Отделка Минск',
+        city: 'Минск',
+        cur: 'BYN',
+        followers: '2 582',
+        tg: '',
+        angle: 'high',
+        badge: '🔥 Reels 88,6к / 40,2к',
+        obs: 'Иван, отделка под ключ, декоративная штукатурка, безвоздушная покраска, договор и гарантия. Reels 88,6к и 40,2к просмотров. В шапке только Threads и телефон — <b>сайта нет</b>.',
+        msg1: 'Иван, добрый день! Видел ваши Reels по отделке в Минске — крутые просмотры. Подскажите, люди после таких роликов часто пишут в директ просто узнать ориентир цены за квадрат, или всё по телефону считаете?',
+      },
+      {
+        handle: '_four__room_',
+        brand: 'Four Room',
+        city: 'Брест',
+        cur: 'BYN',
+        followers: '20 тыс.',
+        tg: '',
+        angle: 'high',
+        badge: '🔥 20к · Reels 80,7к · 0 ссылок!',
+        obs: 'FOUR ROOM (Брест), 20 тыс. подписчиков, Reels до 80,7к просмотров — и в шапке <b>ВООБЩЕ нет ни сайта, ни телефона, ни ссылки</b>!',
+        msg1: 'Добрый день! У вас 20 тысяч подписчиков и ролики по 80к просмотров, но в шапке вообще нет ни сайта, ни расчёта стоимости. Подскажите, удобно всех вручную в директе обрабатывать или думали вынести портфолио и калькулятор на отдельный сайт?',
+      },
+      {
+        handle: 'pro_masters_by',
+        brand: 'Pro Masters',
+        city: 'Минск',
+        cur: 'BYN',
+        followers: '9 078',
+        tg: 'https://t.me/Pro_masters_by',
+        angle: 'high',
+        badge: '🔥 Пост 17 дек · расчёт в TG',
+        obs: 'Ремонт квартир и домов под ключ в Минске, договор и единая ответственность, свежие посты 17 дек 2026. В шапке явный призыв к расчёту в TG — <b>сайта нет</b>.',
+        msg1: 'Добрый день! Увидел у вас в шапке, что расчёт стоимости идёт через Telegram. Подскажите, часто люди пропадают на этапе переписки или просят сначала примерно прикинуть бюджет онлайн, не созваниваясь?',
+      },
+      {
+        handle: 'prorab_konovalenko',
+        brand: 'Прораб Коноваленко',
+        city: 'Минск',
+        cur: 'BYN',
+        followers: '3 030',
+        tg: '',
+        angle: 'low',
+        badge: '📌 Минск · смета в Google Tabs',
+        obs: 'Прораб Алексей Коноваленко: смета, контроль расходов в Google Tabs, закупка материалов, под ключ. Только телефон/TikTok/Threads — <b>сайта нет</b>.',
+        msg1: 'Алексей, добрый день! Увидел, что вы системно подходите к ремонту — со сметой и контролем расходов. Подскажите, а клиенты к вам сейчас в основном с Инсты и сарафанки приходят, свой сайт с портфолио и калькулятором не делали?',
+      },
+      {
+        handle: 'lab_remont16',
+        brand: 'Лаборатория Ремонта',
+        city: 'Казань',
+        cur: 'RUB',
+        followers: '6 482',
+        tg: '',
+        angle: 'low',
+        badge: '📌 Казань · только Taplink',
+        obs: 'Ремонт и дизайн в Казани, бесплатный выезд и расчёт, Reels стабильно 1,7–2,7к. В шапке только Taplink — <b>полноценного сайта нет</b>.',
+        msg1: 'Добрый день! Увидел ваш профиль по ремонту в Казани — в шапке только Taplink, полноценного сайта нет. Подскажите, хватает сейчас заявок чисто из Инстаграма, или думали выводить клиентов ещё с сайта/Яндекса с калькулятором сметы?',
+      },
+      {
+        handle: 'lux_decor.by',
+        brand: 'Lux Decor',
+        city: 'Минск и РБ',
+        cur: 'BYN',
+        followers: '1 056',
+        tg: '',
+        angle: 'low',
+        badge: '📌 Беларусь · пост 14 нояб',
+        obs: 'Евгений («Ремонт без стресса, у нас есть всё»), Reels до 9,5к, но часто 200–300 просмотров. В шапке только Threads и телефон — <b>сайта нет</b>.',
+        msg1: 'Евгений, добрый день! Видел ваш аккаунт по ремонту под ключ — в шапке нет сайта, только телефон. Подскажите, из Инстаграма сейчас часто пишут клиенты, или основные заказы идут по сарафанке?',
+      },
+      {
+        handle: 'remontkvartira_novosibirsk',
+        brand: 'Ремонт Новосибирск',
+        city: 'Новосибирск',
+        cur: 'RUB',
+        followers: '5 301',
+        tg: 'https://t.me/+5LkRcUbpcC83OWZi',
+        angle: 'low',
+        badge: '📌 Новосибирск · опыт 20+ лет',
+        obs: 'Виталий, капремонт и новостройки под ключ, опыт >20 лет. Reels 200–1,3к просмотров. В шапке только приглашение в TG-чат — <b>сайта нет</b>.',
+        msg1: 'Виталий, добрый день! Увидел, что у вас опыт больше 20 лет в ремонте в Новосибирске, а своего сайта в шапке нет — только Telegram. Подскажите, из Инстаграма сейчас стабильно идут заявки или охваты проседают?',
+      },
+      {
+        handle: 'konstruktmaster',
+        brand: 'Конструкт Мастер',
+        city: 'Ремонт под ключ',
+        cur: 'RUB',
+        followers: '917',
+        tg: '',
+        angle: 'low',
+        badge: '📌 Свежий (нояб 2026) · малый охват',
+        obs: 'Активный небольшой аккаунт (пост 4 нояб 2026), Reels 159–369 просмотров, в шапке только Threads — <b>сайта нет</b>.',
+        msg1: 'Добрый день! Увидел ваш профиль по ремонту под ключ — классные работы, но в шапке нет ссылки на сайт. Подскажите, клиенты сейчас в основном по сарафанке приходят или из Инсты тоже пишут?',
+      }
+    ];
+
+    const STORE = 'ig_leads_remont_done_v1';
+    let doneMap = JSON.parse(localStorage.getItem(STORE) || '{}');
+    let activeFilter = 'all';
+
+    function demoUrlFor(l) {
+      const p = new URLSearchParams({ brand: l.brand, city: l.city, cur: l.cur });
+      return `${DEMO_BASE}?${p.toString()}`;
+    }
+
+    function msg2For(l) {
+      const url = demoUrlFor(l);
+      if (l.angle === 'high') {
+        return `Понял, частая история — когда ролики залетают, в директ летит куча вопросов «сколько стоит». Я как раз делаю сайты под ремонт под ключ с калькулятором (клиент сам двигает ползунок площади, видит ориентир цены и оставляет заявку уже с готовым расчётом, она падает в простую админку).\n\nНакидал быстрое демо под «${l.brand}», можно потыкать с телефона:\n${url}\n\nЕсли формат зайдёт, соберу под ваши реальные фото и прайс. Оплату беру только после того, как всё посмотрите и утвердите. Как вам?`;
+      }
+      return `Понял — на одних алгоритмах Инсты сейчас тяжело, охваты скачут. Свой аккуратный сайт с проектами и онлайн-калькулятором даёт доверие и позволяет собирать заявки ещё и с поиска/рекламы (клиент сам считает ориентир и оставляет номер).\n\nНакидал живое демо под «${l.brand}», посмотрите с телефона:\n${url}\n\nМогу переделать под ваши фото, цены и контакты — оплата только когда всё готово и вам нравится. Интересно?`;
+    }
+
+    function showToast(txt) {
+      const t = document.getElementById('toast');
+      t.textContent = txt;
+      t.classList.add('show');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    async function copyText(txt) {
+      try { await navigator.clipboard.writeText(txt); }
+      catch {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+      }
+    }
+
+    function updateProgress() {
+      const cnt = LEADS.filter(l => doneMap[l.handle]).length;
+      document.getElementById('progPill').textContent = `${cnt} / ${LEADS.length} написал`;
+    }
+
+    function render() {
+      updateProgress();
+      const wrap = document.getElementById('listWrap');
+      const items = LEADS.filter(l => {
+        if (activeFilter === 'high') return l.angle === 'high';
+        if (activeFilter === 'low') return l.angle === 'low';
+        if (activeFilter === 'todo') return !doneMap[l.handle];
+        if (activeFilter === 'done') return !!doneMap[l.handle];
+        return true;
+      });
+      if (!items.length) {
+        wrap.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted);">В этом фильтре пусто</div>';
+        return;
+      }
+      wrap.innerHTML = items.map(l => {
+        const isDone = !!doneMap[l.handle];
+        const igUrl = `https://www.instagram.com/${l.handle}/`;
+        const dUrl = demoUrlFor(l);
+        return `
+          <div class="card ${isDone ? 'done' : ''}">
+            <div class="c-head">
+              <div>
+                <a class="handle" href="${igUrl}" target="_blank">@${l.handle}</a>
+                <div class="meta">${l.city} · ${l.followers} подп.</div>
+              </div>
+              <span class="badge ${l.angle === 'low' ? 'low' : ''}">${l.badge}</span>
+            </div>
+            <div class="obs">${l.obs}</div>
+            <div class="msg-label"><span>1-е сообщение (вопрос без спама)</span></div>
+            <div class="msg-box">${l.msg1}</div>
+            <div class="btns">
+              <button class="btn btn-ig" data-act="go1" data-h="${l.handle}">📋 Скопировать 1-е + открыть Instagram ↗</button>
+              <button class="btn btn-demo" data-act="copy2" data-h="${l.handle}">💬 Ответ со ссылкой (2-е)</button>
+              <a class="btn btn-demo" href="${dUrl}" target="_blank">🌐 Демо под них ↗</a>
+              ${l.tg ? `<a class="btn btn-tg" href="${l.tg}" target="_blank">✈ Telegram ↗</a>` : `<button class="btn btn-demo" data-act="copydemo" data-h="${l.handle}">🔗 Копировать демо</button>`}
+              <button class="btn btn-ok ${isDone ? 'active' : ''}" data-act="toggle" data-h="${l.handle}">${isDone ? '✅ Написал' : 'Отметить «Написал»'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('button[data-act]').forEach(btn => {
+        btn.onclick = async () => {
+          const h = btn.dataset.h;
+          const lead = LEADS.find(x => x.handle === h);
+          const act = btn.dataset.act;
+          if (act === 'go1') {
+            await copyText(lead.msg1);
+            doneMap[h] = true;
+            localStorage.setItem(STORE, JSON.stringify(doneMap));
+            render();
+            showToast(`Текст для @${h} скопирован!`);
+            window.open(`https://www.instagram.com/${h}/`, '_blank');
+          } else if (act === 'copy2') {
+            await copyText(msg2For(lead));
+            showToast(`Ответ с именным демо для @${h} скопирован!`);
+          } else if (act === 'copydemo') {
+            await copyText(demoUrlFor(lead));
+            showToast('Ссылка на именное демо скопирована!');
+          } else if (act === 'toggle') {
+            doneMap[h] = !doneMap[h];
+            localStorage.setItem(STORE, JSON.stringify(doneMap));
+            render();
+          }
+        };
+      });
+    }
+
+    document.querySelectorAll('#filterChips .chip').forEach(ch => {
+      ch.onclick = () => {
+        activeFilter = ch.dataset.f;
+        document.querySelectorAll('#filterChips .chip').forEach(x => x.classList.toggle('active', x === ch));
+        render();
+      };
+    });
+    render();
+  </script>
+</body>
+</html>
