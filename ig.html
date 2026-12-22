@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Instagram Лиды — Ремонт под ключ (13 проверенных) + Демо сайтов</title>
+  <title>Instagram Лиды — Мебель (12 WA) + Ремонт (13)</title>
   <style>
     :root {
       --bg: #0c0e12;
@@ -14,10 +14,10 @@
       --text: #f3f4f6;
       --muted: #9aa0ab;
       --accent: #fa6127;
+      --wa: #16a34a;
       --ig: #db2777;
       --tg: #0284c7;
       --ok: #34d399;
-      --warn: #fbbf24;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -37,13 +37,17 @@
       background: rgba(52,211,153,0.14); color: var(--ok); border: 1px solid rgba(52,211,153,0.3);
       white-space: nowrap;
     }
-    .demos-bar {
-      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 10px;
+    .niche-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .n-tab {
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      padding: 10px 8px; border-radius: 11px; font-size: 13px; font-weight: 800; cursor: pointer;
     }
+    .n-tab.active { background: #f3f4f6; color: #0c0e12; border-color: #f3f4f6; }
+    .demos-bar { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; }
     .demos-bar::-webkit-scrollbar { display: none; }
     .demo-link {
-      flex: none; text-decoration: none; font-size: 12.5px; font-weight: 700;
-      padding: 7px 11px; border-radius: 10px; background: var(--card2); color: #fff;
+      flex: none; text-decoration: none; font-size: 12px; font-weight: 700;
+      padding: 6px 10px; border-radius: 9px; background: var(--card2); color: #fff;
       border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px;
     }
     .demo-link.hot { background: rgba(250,97,39,0.18); border-color: rgba(250,97,39,0.45); color: #ffb08f; }
@@ -51,16 +55,16 @@
     .chips::-webkit-scrollbar { display: none; }
     .chip {
       flex: none; border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 7px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      padding: 6px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .chip.active { background: #f3f4f6; color: #0c0e12; border-color: #f3f4f6; }
+    .chip.active { background: var(--wa); color: #fff; border-color: var(--wa); }
 
     .wrap { max-width: 780px; margin: 12px auto 0; padding: 0 12px; display: flex; flex-direction: column; gap: 12px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       padding: 14px; transition: opacity 0.2s;
     }
-    .card.done { opacity: 0.48; border-color: rgba(52,211,153,0.28); }
+    .card.done { opacity: 0.45; border-color: rgba(52,211,153,0.28); }
     .c-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
     .handle { font-size: 16px; font-weight: 800; color: #fff; text-decoration: none; }
     .handle:hover { color: var(--accent); }
@@ -80,14 +84,16 @@
       padding: 10px 11px; font-size: 13px; line-height: 1.48; color: #e5e7eb;
       white-space: pre-wrap; margin-bottom: 10px;
     }
-    .msg-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 5px; display: flex; justify-content: space-between; }
+    .msg-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 5px; }
     .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn {
       border: 0; border-radius: 11px; padding: 11px 10px; font-size: 13px; font-weight: 800;
       cursor: pointer; text-align: center; text-decoration: none; display: inline-flex;
       align-items: center; justify-content: center; gap: 6px; color: #fff;
     }
-    .btn-ig { background: linear-gradient(135deg, #db2777, #ea580c); grid-column: 1 / -1; }
+    .btn-wa { background: var(--wa); grid-column: 1 / -1; }
+    .btn-ig { background: linear-gradient(135deg, #db2777, #ea580c); }
+    .btn-ig.full { grid-column: 1 / -1; }
     .btn-demo { background: var(--card2); border: 1px solid var(--border); }
     .btn-tg { background: #0284c7; }
     .btn-ok { background: rgba(52,211,153,0.14); color: var(--ok); border: 1px solid rgba(52,211,153,0.35); }
@@ -105,18 +111,22 @@
 <body>
   <div class="topbar">
     <div class="top-row">
-      <div class="title">📸 Instagram Лиды · Ремонт под ключ</div>
-      <div class="pill" id="progPill">0 / 13 написал</div>
+      <div class="title">📸 Лиды из Instagram · WhatsApp & TG</div>
+      <div class="pill" id="progPill">0 / 25</div>
+    </div>
+    <div class="niche-tabs" id="nicheTabs">
+      <button class="n-tab active" data-n="mebel">🪑 Мебель WA (12 NEW)</button>
+      <button class="n-tab" data-n="remont">🔨 Ремонт (13)</button>
     </div>
     <div class="demos-bar">
+      <a class="demo-link hot" href="./mebel/" target="_blank">🪑 Демо: Мебель ↗</a>
       <a class="demo-link hot" href="./remont/" target="_blank">🔨 Демо: Ремонт ↗</a>
-      <a class="demo-link hot" href="./mebel/" target="_blank">🪑 Демо: Мебель/Кухни ↗</a>
       <a class="demo-link" href="https://rd-tuning-crm.onrender.com/" target="_blank">🚗 Детейлинг CRM ↗</a>
     </div>
     <div class="chips" id="filterChips">
-      <button class="chip active" data-f="all">Все (13)</button>
-      <button class="chip" data-f="high">🔥 Топ просмотры (8)</button>
-      <button class="chip" data-f="low">📌 Мало охватов (5)</button>
+      <button class="chip active" data-f="all">Все</button>
+      <button class="chip" data-f="high">🔥 Топ просмотры</button>
+      <button class="chip" data-f="low">📌 Малый охват</button>
       <button class="chip" data-f="todo">Не писал</button>
       <button class="chip" data-f="done">Написал</button>
     </div>
@@ -126,181 +136,407 @@
   <div class="toast" id="toast">Скопировано!</div>
 
   <script>
-    const DEMO_BASE = 'https://kz1tt.github.io/detailing-crm/remont/';
+    const BASE_MEBEL = 'https://kz1tt.github.io/detailing-crm/mebel/';
+    const BASE_REMONT = 'https://kz1tt.github.io/detailing-crm/remont/';
+
     const LEADS = [
+      // === МЕБЕЛЬ / КУХНИ (12 новых, ВСЕ с WhatsApp!) ===
       {
+        niche: 'mebel',
+        handle: 'burganof_kuhni',
+        brand: 'Burganof Кухни',
+        city: 'Казань и Уфа',
+        cur: 'RUB',
+        followers: '80,4 тыс.',
+        waDirect: 'https://api.whatsapp.com/message/Q67DWRQX45PNF1',
+        waPhone: '',
+        tg: 'https://t.me/burganof_kuhni1',
+        angle: 'high',
+        badge: '🔥 Reels до 535к · WA + TG',
+        obs: 'Пост сегодня (22 дек 2026), Reels 3к–535к просмотров, в комментариях просят «Пишите + для цены». <b>Полноценного сайта нет</b> — только WhatsApp и TG.',
+        msg1: 'Добрый день! Видел ваши Reels по кухням в Казани и Уфе — мощные просмотры и десятки запросов «сколько стоит» под роликами. Подскажите, не утомляет каждому вручную в WhatsApp и директе считать ориентир, раз сайта с калькулятором нет?'
+      },
+      {
+        niche: 'mebel',
+        handle: 'kuhni_moscow_mebel',
+        brand: 'Кухни Москва',
+        city: 'Москва и МО',
+        cur: 'RUB',
+        followers: '91,5 тыс.',
+        waDirect: 'https://wa.me/message/SE6R6T3OPWERL1',
+        waPhone: '',
+        tg: '',
+        angle: 'high',
+        badge: '🔥 91,5к · Reels 8–17к · WA',
+        obs: 'Свежие посты (17 дек 2026), Reels 8–17,7к просмотров, весь расчёт стоимости гонят вручную через WhatsApp — <b>сайта нет</b>.',
+        msg1: 'Добрый день! У вас классные проекты кухонь по Москве и стабильные просмотры с Reels. Подскажите, все заявки на предварительный расчёт сейчас вручную в WhatsApp обрабатываете, свой сайт с онлайн-калькулятором не ставили?'
+      },
+      {
+        niche: 'mebel',
+        handle: 'kuhni_mebel_shkaf_spb',
+        brand: 'Фабрика Мебели',
+        city: 'Санкт-Петербург',
+        cur: 'RUB',
+        followers: '11 тыс.',
+        waDirect: '',
+        waPhone: '79219069936',
+        tg: '',
+        angle: 'low',
+        badge: '📌 СПб · пост 22 дек · Taplink',
+        obs: 'Пост сегодня (22 дек 2026), Reels 178–284 просмотров, в шапке только Taplink и номер <b>+7 921 906-99-36</b> — полноценного сайта нет.',
+        msg1: 'Добрый день! Увидел ваш Instagram по кухням и шкафам в Питере — в шапке только Taplink, полноценного сайта нет. Подскажите, хватает сейчас заявок из Инсты или думали собирать клиентов ещё через свой сайт с калькулятором?'
+      },
+      {
+        niche: 'mebel',
+        handle: 'mebel_s_klasse',
+        brand: 'Мебель S-Klasse',
+        city: 'Минск и РБ',
+        cur: 'BYN',
+        followers: '6 332',
+        waDirect: '',
+        waPhone: '375298638819',
+        tg: 'https://t.me/+375298638819',
+        angle: 'low',
+        badge: '📌 РБ + РФ · пост 21 дек · WA',
+        obs: 'Работают по Беларуси и РФ (Минск/Солигорск/Мск/СПб), свежий Reels 21 дек 2026 (583–2 017 просмотров). <b>Сайта нет</b>, в шапке WA/TG +375298638819 и +79800015600.',
+        msg1: 'Добрый день! Видел ваши работы по кухням и шкафам в Instagram — увидел, что работаете и по РБ, и по РФ, а своего сайта в шапке нет. Подскажите, клиенты сейчас в основном в мессенджерах просят прикинуть цену, или думали вынести портфолио и калькулятор на сайт?'
+      },
+      {
+        niche: 'mebel',
+        handle: 'kazankuhni',
+        brand: 'Казань Кухни',
+        city: 'Казань',
+        cur: 'RUB',
+        followers: '43,8 тыс.',
+        waDirect: '',
+        waPhone: '79518922339',
+        tg: '',
+        angle: 'low',
+        badge: '📌 Казань · 43,8к · uCalc без сайта',
+        obs: 'Пост 21 дек 2026, 43,8к подписчиков, Reels 500–1 150 просмотров. В шапке только простая форма uCalc без сайта и WhatsApp <b>+7 951 892-23-39</b>.',
+        msg1: 'Добрый день! Видел ваш аккаунт по кухням в Казани — у вас в шапке сейчас только форма uCalc без полноценного сайта с проектами. Подскажите, хорошо с неё заявки идут или люди всё равно чаще спрашивают цены в WhatsApp?'
+      },
+      {
+        niche: 'mebel',
+        handle: '_kuhni_samara_',
+        brand: 'Кухни Самара',
+        city: 'Самара',
+        cur: 'RUB',
+        followers: '1 944',
+        waDirect: '',
+        waPhone: '79967419155',
+        tg: '',
+        angle: 'low',
+        badge: '📌 Самара · пост 17 дек · 0 ссылок',
+        obs: 'Свежий Reels 17 дек 2026, охваты 96–263 просмотров, <b>нет ни сайта, ни даже Taplink</b> — только телефон 8-996-741-91-55.',
+        msg1: 'Добрый день! Увидел ваши кухни в Instagram по Самаре — отличные работы, но в шапке вообще нет ссылки на сайт. Подскажите, сейчас из Инстаграма стабильно пишут или основные заказы идут по сарафанке?'
+      },
+      {
+        niche: 'mebel',
+        handle: 'grif.wood',
+        brand: 'Grif Wood',
+        city: 'Беларусь',
+        cur: 'BYN',
+        followers: '908',
+        waDirect: '',
+        waPhone: '375292674038',
+        tg: 'https://t.me/grifwood',
+        angle: 'low',
+        badge: '📌 Частный мастер РБ · WA + TG',
+        obs: 'Корпусная мебель в Щучине/РБ, небольшой аккаунт мастера (908 подп.), <b>сайта нет</b>, прямой WA +375-29-267-40-38 и t.me/grifwood.',
+        msg1: 'Добрый день! Видел ваши работы по корпусной мебели в Instagram — классное исполнение, но сайта в шапке нет. Подскажите, сейчас заказы в основном по сарафанке и в мессенджерах идут?'
+      },
+      {
+        niche: 'mebel',
+        handle: 'kuhni.ami',
+        brand: 'Kuhni Ami',
+        city: 'Махачкала',
+        cur: 'RUB',
+        followers: '188 тыс.',
+        waDirect: '',
+        waPhone: '79289618881',
+        tg: '',
+        angle: 'high',
+        badge: '🔥 188к · Reels до 2,7 млн · WA',
+        obs: 'Reels 9,3к–2,7 млн просмотров, <b>десятки комментов «Цена?» с размерами кухонь</b>. В шапке только прямой WhatsApp wa.me/79289618881 — сайта нет.',
+        msg1: 'Добрый день! Видел ваши ролики по кухням — под видео десятки комментариев «сколько стоит» с размерами. Подскажите, менеджеры успевают всем вручную в WhatsApp считать ориентиры, или думали поставить свой сайт с калькулятором, чтобы клиенты приходили уже с пониманием бюджета?'
+      },
+      {
+        niche: 'mebel',
+        handle: 'kuhni_royal',
+        brand: 'Royal Кухни',
+        city: 'Доставка по РФ',
+        cur: 'RUB',
+        followers: '117 тыс.',
+        waDirect: '',
+        waPhone: '79288322616',
+        tg: '',
+        angle: 'high',
+        badge: '🔥 117к · пост 21 дек · Reels 84к',
+        obs: 'Пост 21 дек 2026, работают по всей РФ, Reels 4,5к–84,4к просмотров. В шапке <b>только WhatsApp wa.me/79288322616</b>, сайта нет.',
+        msg1: 'Добрый день! Видел, что вы делаете кухни с доставкой по всей РФ и у вас сильные просмотры в Reels, но в шапке только WhatsApp без сайта. Подскажите, не съедают ли время однотипные запросы «посчитайте цену по метрам»?'
+      },
+      {
+        niche: 'mebel',
+        handle: 'kuhni_rima_',
+        brand: 'Кухни Rima',
+        city: 'Доставка по РФ',
+        cur: 'RUB',
+        followers: '186 тыс.',
+        waDirect: '',
+        waPhone: '79681814444',
+        tg: '',
+        angle: 'high',
+        badge: '🔥 186к · Reels 18к · только WA',
+        obs: 'Кухни, шкафы, техника, рассрочка по всей РФ. Reels 4,6к–18,4к просмотров. В шапке только WhatsApp wa.me/79681814444 — <b>сайта нет</b>.',
+        msg1: 'Добрый день! У вас большой поток с Инстаграма и заказы по всей РФ, но сайта с каталогом и калькулятором в шапке не увидел. Подскажите, всех клиентов сейчас вручную в WhatsApp просчитываете?'
+      },
+      {
+        niche: 'mebel',
+        handle: 'kuhni_haitek_',
+        brand: 'Кухни Хайтек',
+        city: 'Махачкала',
+        cur: 'RUB',
+        followers: '178 тыс.',
+        waDirect: '',
+        waPhone: '79398883888',
+        tg: 'https://t.me/Kuhni_haitek',
+        angle: 'high',
+        badge: '🔥 178к · Reels до 660к · WA + TG',
+        obs: '178 тыс. подписчиков, закреплённый Reels 660к, в шапке WhatsApp wa.me/79398883888 и TG — <b>сайта нет</b>.',
+        msg1: 'Добрый день! Видел ваши работы по кухням в Instagram — огромная аудитория, но своего сайта с проектами и расчётом стоимости в шапке нет. Подскажите, все предварительные расчёты сейчас вручную в WhatsApp делаете?'
+      },
+      {
+        niche: 'mebel',
+        handle: '_kardinal_95',
+        brand: 'Кардинал Мебель',
+        city: 'Грозный',
+        cur: 'RUB',
+        followers: '128 тыс.',
+        waDirect: '',
+        waPhone: '79280003339',
+        tg: '',
+        angle: 'high',
+        badge: '🔥 128к · пост 22 дек · Reels 1 млн',
+        obs: 'Пост сегодня (22 дек 2026), Reels 2,5к–1 млн просмотров, <b>ссылки на сайт нет вообще</b> — только телефон 8928 000 333 9.',
+        msg1: 'Добрый день! Увидел ваши Reels по корпусной мебели — просмотры мощные, а ссылки на сайт с калькулятором и каталогом в шапке нет. Подскажите, не заваливают WhatsApp однотипными вопросами по ценам?'
+      },
+
+      // === РЕМОНТ КВАРТИР (13 проверенных, добавил прямые WA где есть номер) ===
+      {
+        niche: 'remont',
         handle: 'stroy_remont_krasnodar',
         brand: 'Строй Ремонт',
         city: 'Краснодар',
         cur: 'RUB',
         followers: '11,2 тыс.',
+        waDirect: '',
+        waPhone: '79183318781',
         tg: 'https://t.me/strkrd',
         angle: 'high',
-        badge: '🔥 Reels 75к+ · 46 комментов',
-        obs: 'Свежие Reels 13–15 дек 2026 (75,1к / 42,9к / 36,9к / 34к просмотров), куча вопросов в комментах. В шапке только TG, ВК, YouTube — <b>сайта нет</b>.',
-        msg1: 'Добрый день! Увидел ваши Reels по ремонту в Краснодаре — отличные просмотры и живые вопросы под роликами. Подскажите, не утомляет всем вручную отвечать в директе по примерным ценам за квадрат, раз сайта с калькулятором нет?',
+        badge: '🔥 Reels 75к+ · WA + TG',
+        obs: 'Свежие Reels 13–15 дек 2026 (75,1к / 42,9к / 36,9к), 46 комментов. В шапке TG, ВК, телефон 8-918-331-87-81 — <b>сайта нет</b>.',
+        msg1: 'Добрый день! Увидел ваши Reels по ремонту в Краснодаре — отличные просмотры и живые вопросы под роликами. Подскажите, не утомляет всем вручную отвечать по примерным ценам за квадрат, раз сайта с калькулятором нет?'
       },
       {
+        niche: 'remont',
         handle: 'remont_hub.by',
         brand: 'Remont Hub',
         city: 'Минск',
         cur: 'BYN',
         followers: '3 001',
+        waDirect: '',
+        waPhone: '',
         tg: '',
         angle: 'high',
         badge: '🔥 Reels 209к · 98 комментов!',
-        obs: 'Reels 209к и 135к просмотров, <b>98 комментариев с вопросами «Как оставить заявку на ремонт?» и «Эта цена с работой?»</b>. В шапке только Threads — сайта нет.',
-        msg1: 'Добрый день! Видел ваши ролики по ремонту в Минске — под одним почти сотня вопросов «как оставить заявку» и про цену. Подскажите, заявки сейчас вручную в директе разгребаете, без сайта с калькулятором?',
+        obs: 'Reels 209к и 135к просмотров, <b>98 комментариев «Как оставить заявку на ремонт?»</b>. В шапке только Threads — сайта нет.',
+        msg1: 'Добрый день! Видел ваши ролики по ремонту в Минске — под одним почти сотня вопросов «как оставить заявку» и про цену. Подскажите, заявки сейчас вручную в директе разгребаете, без сайта с калькулятором?'
       },
       {
+        niche: 'remont',
         handle: 'yutservice_',
         brand: 'Уют Сервис',
         city: 'Минск',
         cur: 'BYN',
         followers: '3 441',
+        waDirect: '',
+        waPhone: '',
         tg: 'https://t.me/yutservice1',
         angle: 'high',
-        badge: '🔥 Reels 69,8к · пост 21 дек',
-        obs: 'Очень живой аккаунт (Reels 21 дек 2026, просмотры 69,8к и 60,9к), ремонт вторички и санузлов под ключ. В шапке только Telegram — <b>сайта нет</b>.',
-        msg1: 'Добрый день! Видел ваши свежие Reels по ремонту в Минске на 60+ тысяч просмотров. Подскажите, сильно много в директ и Telegram пишут просто «сколько стоит ремонт»? Или уже успеваете всех вручную просчитывать?',
+        badge: '🔥 Reels 69,8к · пост 21 дек · TG',
+        obs: 'Reels 21 дек 2026 (69,8к и 60,9к), ремонт вторички и санузлов под ключ. Только Telegram — <b>сайта нет</b>.',
+        msg1: 'Добрый день! Видел ваши свежие Reels по ремонту в Минске на 60+ тысяч просмотров. Подскажите, сильно много в директ и Telegram пишут просто «сколько стоит ремонт»? Или уже успеваете всех вручную просчитывать?'
       },
       {
+        niche: 'remont',
         handle: 'stylish_repair',
         brand: 'Stylish Repair',
         city: 'Москва и МО',
         cur: 'RUB',
         followers: '61,1 тыс.',
+        waDirect: '',
+        waPhone: '',
         tg: 'https://t.me/stylish_repair_official',
         angle: 'high',
-        badge: '🔥 61к подписчиков · пост 21 дек',
-        obs: 'Крупный живой аккаунт (Reels 21 дек 2026, 31,7к и 8,5к просмотров), ремонт + дизайн + комплектация в Москве. Заявки только в Direct/TG — <b>сайта нет</b>.',
-        msg1: 'Добрый день! У вас классные работы по ремонту в Москве и сильный поток с Reels. Подскажите, а принципиально не делаете сайт с онлайн-калькулятором и портфолио, или просто руки не дошли? В директе, наверное, много однотипных вопросов про цену.',
+        badge: '🔥 61к · пост 21 дек · TG',
+        obs: 'Reels 21 дек 2026 (31,7к и 8,5к), ремонт + дизайн в Москве. Заявки только в Direct/TG — <b>сайта нет</b>.',
+        msg1: 'Добрый день! У вас классные работы по ремонту в Москве и сильный поток с Reels. Подскажите, а принципиально не делаете сайт с онлайн-калькулятором и портфолио, или просто руки не дошли?'
       },
       {
+        niche: 'remont',
         handle: 'epoha_remonta',
         brand: 'Эпоха Ремонта',
         city: 'Ростов-на-Дону',
         cur: 'RUB',
         followers: '9 889',
+        waDirect: '',
+        waPhone: '',
         tg: 'https://t.me/epoha_remonta_61',
         angle: 'high',
-        badge: '🔥 Reels 918к / 108к!',
-        obs: 'Артём Абрамов (Ростов / Москва). Огромные просмотры Reels: 918к, 108к, 102к. В шапке только Telegram и Threads — <b>сайта нет</b>.',
-        msg1: 'Артём, добрый день! Видел ваши Reels по ремонту — ролики на сотни тысяч залетают. Подскажите, не заваливают директ и Telegram однотипными вопросами «сколько выйдет ремонт моей квартиры»? Сайт с калькулятором не ставили, чтобы отсеивать нецелевых?',
+        badge: '🔥 Reels 918к / 108к · TG',
+        obs: 'Артём Абрамов (Ростов / Москва). Reels 918к, 108к, 102к. В шапке только Telegram и Threads — <b>сайта нет</b>.',
+        msg1: 'Артём, добрый день! Видел ваши Reels по ремонту — ролики на сотни тысяч залетают. Подскажите, не заваливают Telegram и директ однотипными вопросами «сколько выйдет ремонт моей квартиры»?'
       },
       {
+        niche: 'remont',
         handle: 'otdelka_v.minske',
         brand: 'Отделка Минск',
         city: 'Минск',
         cur: 'BYN',
         followers: '2 582',
+        waDirect: '',
+        waPhone: '375333329283',
         tg: '',
         angle: 'high',
-        badge: '🔥 Reels 88,6к / 40,2к',
-        obs: 'Иван, отделка под ключ, декоративная штукатурка, безвоздушная покраска, договор и гарантия. Reels 88,6к и 40,2к просмотров. В шапке только Threads и телефон — <b>сайта нет</b>.',
-        msg1: 'Иван, добрый день! Видел ваши Reels по отделке в Минске — крутые просмотры. Подскажите, люди после таких роликов часто пишут в директ просто узнать ориентир цены за квадрат, или всё по телефону считаете?',
+        badge: '🔥 Reels 88,6к · WA',
+        obs: 'Иван, отделка под ключ, Reels 88,6к и 40,2к. Телефон +375 (33) 332-92-83 — <b>сайта нет</b>.',
+        msg1: 'Иван, добрый день! Видел ваши Reels по отделке в Минске — крутые просмотры. Подскажите, люди после таких роликов часто пишут просто узнать ориентир цены за квадрат, или всё по телефону считаете?'
       },
       {
+        niche: 'remont',
         handle: '_four__room_',
         brand: 'Four Room',
         city: 'Брест',
         cur: 'BYN',
         followers: '20 тыс.',
+        waDirect: '',
+        waPhone: '',
         tg: '',
         angle: 'high',
-        badge: '🔥 20к · Reels 80,7к · 0 ссылок!',
-        obs: 'FOUR ROOM (Брест), 20 тыс. подписчиков, Reels до 80,7к просмотров — и в шапке <b>ВООБЩЕ нет ни сайта, ни телефона, ни ссылки</b>!',
-        msg1: 'Добрый день! У вас 20 тысяч подписчиков и ролики по 80к просмотров, но в шапке вообще нет ни сайта, ни расчёта стоимости. Подскажите, удобно всех вручную в директе обрабатывать или думали вынести портфолио и калькулятор на отдельный сайт?',
+        badge: '🔥 20к · Reels 80,7к · 0 ссылок',
+        obs: 'FOUR ROOM (Брест), 20 тыс. подп., Reels до 80,7к — в шапке вообще нет ни сайта, ни телефона.',
+        msg1: 'Добрый день! У вас 20 тысяч подписчиков и ролики по 80к просмотров, но в шапке вообще нет ни сайта, ни расчёта стоимости. Подскажите, удобно всех вручную в директе обрабатывать?'
       },
       {
+        niche: 'remont',
         handle: 'pro_masters_by',
         brand: 'Pro Masters',
         city: 'Минск',
         cur: 'BYN',
         followers: '9 078',
+        waDirect: '',
+        waPhone: '',
         tg: 'https://t.me/Pro_masters_by',
         angle: 'high',
-        badge: '🔥 Пост 17 дек · расчёт в TG',
-        obs: 'Ремонт квартир и домов под ключ в Минске, договор и единая ответственность, свежие посты 17 дек 2026. В шапке явный призыв к расчёту в TG — <b>сайта нет</b>.',
-        msg1: 'Добрый день! Увидел у вас в шапке, что расчёт стоимости идёт через Telegram. Подскажите, часто люди пропадают на этапе переписки или просят сначала примерно прикинуть бюджет онлайн, не созваниваясь?',
+        badge: '🔥 Пост 17 дек · TG',
+        obs: 'Ремонт квартир и домов под ключ в Минске, свежие посты 17 дек 2026. В шапке только TG — <b>сайта нет</b>.',
+        msg1: 'Добрый день! Увидел у вас в шапке, что расчёт стоимости идёт через Telegram. Подскажите, часто люди пропадают на этапе переписки или просят сначала примерно прикинуть бюджет онлайн?'
       },
       {
+        niche: 'remont',
         handle: 'prorab_konovalenko',
         brand: 'Прораб Коноваленко',
         city: 'Минск',
         cur: 'BYN',
         followers: '3 030',
+        waDirect: '',
+        waPhone: '375447463453',
         tg: '',
         angle: 'low',
-        badge: '📌 Минск · смета в Google Tabs',
-        obs: 'Прораб Алексей Коноваленко: смета, контроль расходов в Google Tabs, закупка материалов, под ключ. Только телефон/TikTok/Threads — <b>сайта нет</b>.',
-        msg1: 'Алексей, добрый день! Увидел, что вы системно подходите к ремонту — со сметой и контролем расходов. Подскажите, а клиенты к вам сейчас в основном с Инсты и сарафанки приходят, свой сайт с портфолио и калькулятором не делали?',
+        badge: '📌 Минск · WA + Google Tabs',
+        obs: 'Прораб Алексей Коноваленко, тел. +375447463453 — <b>сайта нет</b>.',
+        msg1: 'Алексей, добрый день! Увидел, что вы системно подходите к ремонту — со сметой и контролем расходов. Подскажите, свой сайт с портфолио и калькулятором не делали?'
       },
       {
+        niche: 'remont',
         handle: 'lab_remont16',
         brand: 'Лаборатория Ремонта',
         city: 'Казань',
         cur: 'RUB',
         followers: '6 482',
+        waDirect: '',
+        waPhone: '79534877803',
         tg: '',
         angle: 'low',
-        badge: '📌 Казань · только Taplink',
-        obs: 'Ремонт и дизайн в Казани, бесплатный выезд и расчёт, Reels стабильно 1,7–2,7к. В шапке только Taplink — <b>полноценного сайта нет</b>.',
-        msg1: 'Добрый день! Увидел ваш профиль по ремонту в Казани — в шапке только Taplink, полноценного сайта нет. Подскажите, хватает сейчас заявок чисто из Инстаграма, или думали выводить клиентов ещё с сайта/Яндекса с калькулятором сметы?',
+        badge: '📌 Казань · WA + Taplink',
+        obs: 'Ремонт и дизайн в Казани, тел. 89534877803, только Taplink — <b>сайта нет</b>.',
+        msg1: 'Добрый день! Увидел ваш профиль по ремонту в Казани — в шапке только Taplink, полноценного сайта нет. Подскажите, хватает сейчас заявок чисто из Инстаграма?'
       },
       {
+        niche: 'remont',
         handle: 'lux_decor.by',
         brand: 'Lux Decor',
         city: 'Минск и РБ',
         cur: 'BYN',
         followers: '1 056',
+        waDirect: '',
+        waPhone: '375259030286',
         tg: '',
         angle: 'low',
-        badge: '📌 Беларусь · пост 14 нояб',
-        obs: 'Евгений («Ремонт без стресса, у нас есть всё»), Reels до 9,5к, но часто 200–300 просмотров. В шапке только Threads и телефон — <b>сайта нет</b>.',
-        msg1: 'Евгений, добрый день! Видел ваш аккаунт по ремонту под ключ — в шапке нет сайта, только телефон. Подскажите, из Инстаграма сейчас часто пишут клиенты, или основные заказы идут по сарафанке?',
+        badge: '📌 Беларусь · WA',
+        obs: 'Евгений, пост 14 нояб 2026, тел. +375 25 903 0286 — <b>сайта нет</b>.',
+        msg1: 'Евгений, добрый день! Видел ваш аккаунт по ремонту под ключ — в шапке нет сайта, только телефон. Подскажите, из Инстаграма сейчас часто пишут клиенты, или основные заказы идут по сарафанке?'
       },
       {
+        niche: 'remont',
         handle: 'remontkvartira_novosibirsk',
         brand: 'Ремонт Новосибирск',
         city: 'Новосибирск',
         cur: 'RUB',
         followers: '5 301',
+        waDirect: '',
+        waPhone: '79137937985',
         tg: 'https://t.me/+5LkRcUbpcC83OWZi',
         angle: 'low',
-        badge: '📌 Новосибирск · опыт 20+ лет',
-        obs: 'Виталий, капремонт и новостройки под ключ, опыт >20 лет. Reels 200–1,3к просмотров. В шапке только приглашение в TG-чат — <b>сайта нет</b>.',
-        msg1: 'Виталий, добрый день! Увидел, что у вас опыт больше 20 лет в ремонте в Новосибирске, а своего сайта в шапке нет — только Telegram. Подскажите, из Инстаграма сейчас стабильно идут заявки или охваты проседают?',
+        badge: '📌 Новосибирск · WA + TG',
+        obs: 'Виталий, опыт >20 лет, тел. 8-913-793-79-85 и TG-чат — <b>сайта нет</b>.',
+        msg1: 'Виталий, добрый день! Увидел, что у вас опыт больше 20 лет в ремонте в Новосибирске, а своего сайта в шапке нет. Подскажите, из Инстаграма сейчас стабильно идут заявки или охваты проседают?'
       },
       {
+        niche: 'remont',
         handle: 'konstruktmaster',
         brand: 'Конструкт Мастер',
         city: 'Ремонт под ключ',
         cur: 'RUB',
         followers: '917',
+        waDirect: '',
+        waPhone: '',
         tg: '',
         angle: 'low',
-        badge: '📌 Свежий (нояб 2026) · малый охват',
-        obs: 'Активный небольшой аккаунт (пост 4 нояб 2026), Reels 159–369 просмотров, в шапке только Threads — <b>сайта нет</b>.',
-        msg1: 'Добрый день! Увидел ваш профиль по ремонту под ключ — классные работы, но в шапке нет ссылки на сайт. Подскажите, клиенты сейчас в основном по сарафанке приходят или из Инсты тоже пишут?',
+        badge: '📌 Свежий (нояб 2026)',
+        obs: 'Пост 4 нояб 2026, Reels 159–369 просмотров, только Threads — <b>сайта нет</b>.',
+        msg1: 'Добрый день! Увидел ваш профиль по ремонту под ключ — классные работы, но в шапке нет ссылки на сайт. Подскажите, клиенты сейчас в основном по сарафанке приходят или из Инсты тоже пишут?'
       }
     ];
 
-    const STORE = 'ig_leads_remont_done_v1';
-    let doneMap = JSON.parse(localStorage.getItem(STORE) || '{}');
+    const STORE = 'ig_leads_all_done_v2';
+    let doneMap = JSON.parse(localStorage.getItem(STORE) || localStorage.getItem('ig_leads_remont_done_v1') || '{}');
+    let activeNiche = 'mebel';
     let activeFilter = 'all';
 
     function demoUrlFor(l) {
+      const base = l.niche === 'mebel' ? BASE_MEBEL : BASE_REMONT;
       const p = new URLSearchParams({ brand: l.brand, city: l.city, cur: l.cur });
-      return `${DEMO_BASE}?${p.toString()}`;
+      return `${base}?${p.toString()}`;
     }
 
     function msg2For(l) {
       const url = demoUrlFor(l);
-      if (l.angle === 'high') {
-        return `Понял, частая история — когда ролики залетают, в директ летит куча вопросов «сколько стоит». Я как раз делаю сайты под ремонт под ключ с калькулятором (клиент сам двигает ползунок площади, видит ориентир цены и оставляет заявку уже с готовым расчётом, она падает в простую админку).\n\nНакидал быстрое демо под «${l.brand}», можно потыкать с телефона:\n${url}\n\nЕсли формат зайдёт, соберу под ваши реальные фото и прайс. Оплату беру только после того, как всё посмотрите и утвердите. Как вам?`;
+      if (l.niche === 'mebel') {
+        return `Понял, частая история — много времени уходит на однотипные «посчитайте цену». Я как раз делаю сайты под мебельные производства с онлайн-калькулятором (клиент сам выбирает тип мебели, длину и фасады, сразу видит ориентир и оставляет заявку уже с размерами — она падает в простую админку).\n\nНакидал живое демо под «${l.brand}», можно потыкать прямо с телефона:\n${url}\n\nЕсли формат зайдёт, соберу под ваши реальные фото, материалы и цены. Оплату беру только после того, как всё готово и вам нравится. Как вам?`;
       }
-      return `Понял — на одних алгоритмах Инсты сейчас тяжело, охваты скачут. Свой аккуратный сайт с проектами и онлайн-калькулятором даёт доверие и позволяет собирать заявки ещё и с поиска/рекламы (клиент сам считает ориентир и оставляет номер).\n\nНакидал живое демо под «${l.brand}», посмотрите с телефона:\n${url}\n\nМогу переделать под ваши фото, цены и контакты — оплата только когда всё готово и вам нравится. Интересно?`;
+      return `Понял — я как раз делаю сайты под ремонт под ключ с калькулятором (клиент сам двигает ползунок площади, видит ориентир цены и оставляет заявку уже с готовым расчётом, она падает в админку).\n\nНакидал живое демо под «${l.brand}», можно потыкать с телефона:\n${url}\n\nМогу переделать под ваши реальные фото и прайс — оплата только когда всё проверите. Как вам?`;
     }
 
     function showToast(txt) {
@@ -308,7 +544,7 @@
       t.textContent = txt;
       t.classList.add('show');
       clearTimeout(window._tt);
-      window._tt = setTimeout(() => t.classList.remove('show'), 2200);
+      window._tt = setTimeout(() => t.classList.remove('show'), 2400);
     }
 
     async function copyText(txt) {
@@ -321,14 +557,16 @@
     }
 
     function updateProgress() {
-      const cnt = LEADS.filter(l => doneMap[l.handle]).length;
-      document.getElementById('progPill').textContent = `${cnt} / ${LEADS.length} написал`;
+      const sub = LEADS.filter(l => l.niche === activeNiche);
+      const cnt = sub.filter(l => doneMap[l.handle]).length;
+      document.getElementById('progPill').textContent = `${cnt} / ${sub.length} написал`;
     }
 
     function render() {
       updateProgress();
       const wrap = document.getElementById('listWrap');
       const items = LEADS.filter(l => {
+        if (l.niche !== activeNiche) return false;
         if (activeFilter === 'high') return l.angle === 'high';
         if (activeFilter === 'low') return l.angle === 'low';
         if (activeFilter === 'todo') return !doneMap[l.handle];
@@ -343,23 +581,28 @@
         const isDone = !!doneMap[l.handle];
         const igUrl = `https://www.instagram.com/${l.handle}/`;
         const dUrl = demoUrlFor(l);
+        const hasWa = !!(l.waPhone || l.waDirect);
         return `
           <div class="card ${isDone ? 'done' : ''}">
             <div class="c-head">
               <div>
                 <a class="handle" href="${igUrl}" target="_blank">@${l.handle}</a>
-                <div class="meta">${l.city} · ${l.followers} подп.</div>
+                <div class="meta">${l.city} · ${l.followers} подп.${l.waPhone ? ' · +' + l.waPhone : ''}</div>
               </div>
               <span class="badge ${l.angle === 'low' ? 'low' : ''}">${l.badge}</span>
             </div>
             <div class="obs">${l.obs}</div>
-            <div class="msg-label"><span>1-е сообщение (вопрос без спама)</span></div>
+            <div class="msg-label">1-е сообщение (вопрос без спама)</div>
             <div class="msg-box">${l.msg1}</div>
             <div class="btns">
-              <button class="btn btn-ig" data-act="go1" data-h="${l.handle}">📋 Скопировать 1-е + открыть Instagram ↗</button>
-              <button class="btn btn-demo" data-act="copy2" data-h="${l.handle}">💬 Ответ со ссылкой (2-е)</button>
+              ${hasWa
+                ? `<button class="btn btn-wa" data-act="wa1" data-h="${l.handle}">💬 Написать в WhatsApp (1-е)</button>`
+                : `<button class="btn btn-ig full" data-act="ig1" data-h="${l.handle}">📋 Скопировать 1-е + открыть Instagram ↗</button>`}
+              <button class="btn btn-demo" data-act="copy2" data-h="${l.handle}">💬 Ответ с демо (2-е)</button>
               <a class="btn btn-demo" href="${dUrl}" target="_blank">🌐 Демо под них ↗</a>
-              ${l.tg ? `<a class="btn btn-tg" href="${l.tg}" target="_blank">✈ Telegram ↗</a>` : `<button class="btn btn-demo" data-act="copydemo" data-h="${l.handle}">🔗 Копировать демо</button>`}
+              ${l.tg
+                ? `<a class="btn btn-tg" href="${l.tg}" target="_blank">✈ Telegram ↗</a>`
+                : (hasWa ? `<button class="btn btn-ig" data-act="ig1" data-h="${l.handle}">📸 Instagram ↗</button>` : `<button class="btn btn-demo" data-act="copydemo" data-h="${l.handle}">🔗 Ссылка демо</button>`)}
               <button class="btn btn-ok ${isDone ? 'active' : ''}" data-act="toggle" data-h="${l.handle}">${isDone ? '✅ Написал' : 'Отметить «Написал»'}</button>
             </div>
           </div>
@@ -371,7 +614,20 @@
           const h = btn.dataset.h;
           const lead = LEADS.find(x => x.handle === h);
           const act = btn.dataset.act;
-          if (act === 'go1') {
+          if (act === 'wa1') {
+            await copyText(lead.msg1);
+            doneMap[h] = true;
+            localStorage.setItem(STORE, JSON.stringify(doneMap));
+            render();
+            if (lead.waPhone) {
+              const url = `https://wa.me/${lead.waPhone}?text=${encodeURIComponent(lead.msg1)}`;
+              showToast(`Открываю WhatsApp +${lead.waPhone} (текст вставлен!)`);
+              window.open(url, '_blank');
+            } else {
+              showToast(`Текст скопирован! Вставь в открывшийся WhatsApp-чат`);
+              window.open(lead.waDirect, '_blank');
+            }
+          } else if (act === 'ig1') {
             await copyText(lead.msg1);
             doneMap[h] = true;
             localStorage.setItem(STORE, JSON.stringify(doneMap));
@@ -380,10 +636,10 @@
             window.open(`https://www.instagram.com/${h}/`, '_blank');
           } else if (act === 'copy2') {
             await copyText(msg2For(lead));
-            showToast(`Ответ с именным демо для @${h} скопирован!`);
+            showToast(`2-е сообщение с именным демо скопировано!`);
           } else if (act === 'copydemo') {
             await copyText(demoUrlFor(lead));
-            showToast('Ссылка на именное демо скопирована!');
+            showToast('Ссылка на демо скопирована!');
           } else if (act === 'toggle') {
             doneMap[h] = !doneMap[h];
             localStorage.setItem(STORE, JSON.stringify(doneMap));
@@ -393,6 +649,13 @@
       });
     }
 
+    document.querySelectorAll('#nicheTabs .n-tab').forEach(t => {
+      t.onclick = () => {
+        activeNiche = t.dataset.n;
+        document.querySelectorAll('#nicheTabs .n-tab').forEach(x => x.classList.toggle('active', x === t));
+        render();
+      };
+    });
     document.querySelectorAll('#filterChips .chip').forEach(ch => {
       ch.onclick = () => {
         activeFilter = ch.dataset.f;
