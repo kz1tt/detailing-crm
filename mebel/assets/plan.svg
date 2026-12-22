@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="756" viewBox="0 0 1344 756">
+<defs>
+ <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#cbc5b6" stroke-width=".75" fill="none"/></pattern>
+ <pattern id="grain" width="8" height="10" patternUnits="userSpaceOnUse"><path d="M1 0V10" stroke="#b09b7e" stroke-width=".8"/></pattern>
+ <pattern id="shade" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M1 0V10" stroke="#7d776d" stroke-width="1"/></pattern>
+ <marker id="tick" markerWidth="12" markerHeight="12" refX="5" refY="5" orient="auto"><path d="M1 9L9 1" stroke="#594d40" stroke-width="2"/></marker>
+</defs>
+<path fill="#f3f0e9" d="M0 0H1344V756H0Z"/><path fill="url(#grid)" d="M0 0H1344V756H0Z"/>
+<g fill="none" stroke="#5b5348" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+ <path d="M0 10L78 74L789 166L1344 39M0 747L82 634L1220 507L1344 531M855 133V520M1245 229V487L1344 500"/>
+ <path d="M855 218L1112 186V520L855 542M1112 186L1204 202V512L1111 524M1205 202L1344 179M1156 195V345M1111 345L1204 347M1111 409L1204 401M1156 407V518"/>
+ <path d="M889 256L956 248V484H889Z" fill="url(#shade)"/>
+ <path d="M14 12V593L35 615L82 634M28 0L45 22V610M1 609L35 569V0"/>
+ <path fill="url(#grain)" d="M78 75L292 103V608L83 635ZM724 163L856 179V548L724 559Z"/>
+ <path stroke-width="3" d="M86 86L284 110V600L91 621ZM293 121L724 169L724 321L293 311M747 169L835 181V524"/>
+ <path d="M192 100V612M87 190L284 202M89 444L284 436M375 133V313M458 141V315M533 149V316M602 155V318M667 162V319M747 241L835 247M756 346V409H761V346Z"/>
+ <path fill="url(#grain)" d="M293 432L747 415V545L293 590Z"/>
+ <path fill="#f3f0e9" d="M293 424L690 408L748 410L748 420L293 436Z"/>
+ <path d="M293 508L707 478M293 489L706 461M293 588L707 548M293 599L699 557M293 440L701 420M457 432V578M605 425V560"/>
+ <path fill="url(#shade)" d="M293 312L724 322V344L293 338Z"/>
+ <path d="M311 362L344 357L345 418L313 420ZM321 363L314 343M339 355L344 336M666 406V388Q666 379 677 379V366H681V380Q688 381 688 387V406Z"/>
+ <path fill="#f5f2eb" stroke-width="3" d="M434 443L930 421L1077 436V624L1037 631L1011 613L534 745L434 683Z"/>
+ <path d="M434 443L534 467L1077 436M534 467V745M434 466L534 492L1077 454M1037 456V631M1011 613V460M563 490V714L1011 597"/>
+ <path fill="url(#grain)" d="M563 490L1011 460V612L563 729Z"/>
+ <path fill="url(#shade)" d="M434 466L534 492V745L434 683Z"/>
+ <path d="M695 438L794 433L846 436L742 443ZM783 385V370Q790 327 815 366V438H810V368Q796 333 788 372V385Z"/>
+ <path fill="#efebe3" d="M563 450Q542 405 569 397V382H590V397Q613 405 592 450Z"/>
+ <path d="M582 396Q573 354 526 305M578 381L598 289M576 352L562 302M577 383L624 339M591 323L606 311M561 345L528 328M586 361L607 338"/>
+ <path stroke-width="1.25" stroke-dasharray="11 4 2 4" d="M50 52L901 165M23 646L879 556M280 69L284 666M724 120L724 357M401 435L595 481M506 744L1089 592"/>
+ <g marker-start="url(#tick)" marker-end="url(#tick)" stroke-width="1.6">
+  <path d="M62 75L66 635M78 44L292 72M292 72L724 135M724 135L852 150M305 460V580M566 686L998 577M493 487L493 702"/>
+ </g>
+</g>
+<g fill="#4c4031" font-family="monospace" font-size="21" text-anchor="middle">
+ <text transform="translate(53 354) rotate(-90)">2 700</text><text transform="translate(193 49) rotate(8)">1 200</text>
+ <text transform="translate(504 92) rotate(8)">2 400</text><text transform="translate(792 134) rotate(8)">600</text>
+ <text transform="translate(483 582) rotate(-90)">910</text><text transform="translate(798 613) rotate(-14)">2 400</text>
+</g>
+</svg>
